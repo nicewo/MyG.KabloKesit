@@ -1,0 +1,15 @@
+const h=require('fs').readFileSync(__dirname+'/../web/index.html','utf8');
+const e=h.split('/*ENGINE*/')[1].split('/*END*/')[0];
+const {calc,A,SZ,GR,PE}=new Function(e+';return{calc,A,SZ,GR,PE}')();
+let bad=0;for(const m in A)for(const c in A[m])for(const k in A[m][c]){const a=A[m][c][k],L=m=='F'?10:c=='cu'?16:11;if(a.length!=L||a.some((v,i)=>i&&v<=a[i-1])){bad++;console.log('TAB',m,c,k,a.length)}
+ const q=k[0]+'3';if(k[1]=='2'&&a.some((v,i)=>v<=A[m][c][q][i])){bad++;console.log('2<3',m,c,k)}
+ if(k[0]=='p'&&a.some((v,i)=>v>=A[m][c]['x'+k[1]][i])){bad++;console.log('p>x',m,c,k)}}
+for(const g in GR)if(GR[g].length!=20)console.log('GR',g,GR[g].length);
+const b={sys:'3',load:'motor',P:22,I:40,U:400,cos:.86,eta:93,start:'dol',L:60,T:40,met:'E',grp:3,soil:'2.5',ins:'p',mat:'cu',prot:'adj',In:0,lim:3,rez:0,up:0,par:0,harm:'0',sc:'off',ik:6,tk:.1,i2t:5e4};
+const s=(n,x)=>{const o=calc({...b,...x}),r=o.rows?.find(r=>r.S==o.S);console.log(n,o.err||[o.n,o.S,'Ib',o.Ib.toFixed(2),'In',o.In,'need',o.need.toFixed(1),'iz',r?.iz.toFixed(1),'du',r?.du.toFixed(3),'st',r?.dst?.toFixed(1),'W',r?.W.toFixed(0),o.sI,o.sU,o.sK].join(' '))};
+s('m22',{});s('priz',{sys:'1',load:'a',I:16,U:230,cos:1,L:20,T:30,met:'B2',grp:1,prot:'mcb',lim:1.5});
+s('dc',{sys:'dc',load:'a',I:5,U:24,L:15,T:30,grp:1,prot:'mcb'});s('400A',{load:'a',I:400,prot:'mcb'});s('gg',{load:'a',I:60,prot:'gg',met:'C'});s('sc',{sc:'ik'});s('hot',{T:65});s('al F',{mat:'al',met:'F',P:110});s('D2',{met:'D2',T:20});s('big',{load:'a',I:1500,prot:'mcb'});
+console.log('bad',bad,[16,25,35,50,70,95,120,150,185,240,300].map(PE).join());
+const o=calc(b),r=o.rows.find(x=>x.S===o.S);
+if(bad||o.S!==10||Math.abs(o.Ib-39.7)>.05||Math.abs(r.iz-42.8)>.05||Math.abs(r.du-2.04)>.01){console.error('TEST BAŞARISIZ');process.exit(1)}
+console.log('TEST TAMAM');

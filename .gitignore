@@ -1,0 +1,10 @@
+bin/
+obj/
+build/
+.gradle/
+cikti/
+local.properties
+*.jks
+*.log
+.vs/
+.idea/
