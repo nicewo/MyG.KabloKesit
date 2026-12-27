@@ -6,6 +6,7 @@ Kablo kesiti, sigorta, PE, gerilim düşümü ve rezistans teli hesabı. Tek bir
 - Üstteki "Uygulamayı yükle" yazısı, uygulama yüklü değilse görünür (Chrome, Edge). iPhone'da Ana Ekrana Ekle yolunu gösterir.
 - Kablo kesiti: ayrıntı kapalıyken varsayılan değerlerle, açıkken ayrıntıdaki değerlerle hesaplar.
 - Rezistans (`#rezistans`): güç, akım veya dirençten tel boyu, ağırlığı ve sarım ölçüleri.
+- Dokunmatik cihazda sayı alanları telefon klavyesini açmaz, uygulamanın kendi sayı tuşlarını kullanır.
 - Test: `node tests/engine.js`
 - Yayın: `firebase deploy --only hosting`
 - Yazı tipi veya simge değişirse `web/sw.js` içindeki sürümü artır. `index.html` değişikliği kendiliğinden güncellenir.

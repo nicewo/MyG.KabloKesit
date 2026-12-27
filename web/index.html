@@ -184,6 +184,17 @@ td.no{color:var(--or);font-weight:600}.sel td.no{color:inherit;text-decoration:u
 </div></section>
 <div class="bar vk" id="mini" data-adv></div>
 
+<style>
+#pad{position:fixed;inset:auto 0 0;z-index:20;background:var(--hero);color:#fff;padding:8px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));box-shadow:0 -6px 20px #0005;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px 8px}#padl{color:#c9d0d8;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#padr{flex:none;font:700 22px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}#padr small{font-size:.7em}
+.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px;margin:auto}
+.pk button{height:46px;padding:0;border:0;border-radius:6px;background:#3b434e;color:#fff;font-size:22px;font-weight:600;touch-action:manipulation}.pk .f{background:#2f363f;font-size:16px}.pk button:active{background:#5a6675}.pk button:disabled{opacity:.35}
+.pk .ok{grid-column:span 2;background:#0a5fe0;font-size:18px}
+.padon .bar{display:none}.padon form input:focus{outline:3px solid var(--blue);outline-offset:0}
+@media(max-height:480px){.pk{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none}.pk button{height:40px;order:var(--o)}.ph{padding-bottom:4px}}
+</style>
+<div id="pad" role="group" aria-label="Sayı tuşları" hidden><div class="ph"><span id="padl"></span><span id="padr"></span></div><div class="pk" id="padk"></div></div>
+
 <script>
 /*ENGINE*/
 const SZ=[1.5,2.5,4,6,10,16,25,35,50,70,95,120,150,185,240,300];
@@ -415,6 +426,39 @@ let last_by=rs.by;
 const view=()=>{const z=location.hash==='#rezistans';document.body.classList.toggle('rez',z);$('tr').toggleAttribute('aria-current',z);$('tk').toggleAttribute('aria-current',!z);if(z)rpaint();else render();scrollTo(0,0)};
 addEventListener('hashchange',view);
 document.addEventListener('focusin',e=>{if(e.target.matches('form input'))e.target.select()});
+// Dokunmatikte telefon klavyesi yerine sayı tuşları. Alan odakta kalır, fiziksel klavye de çalışır.
+if(matchMedia('(pointer:coarse)').matches){
+ const pad=$('pad'),nums=[...document.querySelectorAll('form input')];let el=null,cw=null,hold=0,bas=null;
+ // Alan açılırken sayfa kayar, click başka öğeye düşebilir; dokunuşun başladığı öğe esas alınır.
+ document.addEventListener('pointerdown',e=>bas=e.target,true);
+ nums.forEach(e=>{e.dataset.tam=e.inputMode==='numeric'?1:'';e.inputMode='none'});
+ $('padk').innerHTML=[['7',10],['8',11],['9',12],['sil',7,'⌫','Sil'],['4',4],['5',5],['6',9],['geri',8,'Önceki'],['1',1],['2',2],['3',3],['ileri',14,'Sonraki'],[',',6],['0',13],['tamam',15,'Tamam']]
+  .map(([k,o,t,a])=>`<button type="button" data-tus="${k}" style="--o:${o}" class="${k==='tamam'?'ok':t?'f':''}"${a||k===','?` aria-label="${a||'Virgül'}"`:''}>${t||k}</button>`).join('');
+ const show=()=>{const r=document.body.classList.contains('rez')?$('rbig'):$('cable');$('padr').innerHTML=r.innerHTML;$('padr').className=r.textContent==='Hesaplanamadı'?'bad':''};
+ const put=(x,a,b)=>{el.setRangeText(x,a,b,'end');el.dispatchEvent(new Event('input',{bubbles:true}));show()};
+ const go=d=>{const v=nums.filter(e=>e.checkVisibility?e.checkVisibility():e.offsetParent),n=v[v.indexOf(el)+d];n?n.focus():el.blur()};
+ const key=k=>{if(!el)return;const a=el.selectionStart,b=el.selectionEnd,rest=el.value.slice(0,a)+el.value.slice(b);
+  if(k==='tamam')el.blur();else if(k==='ileri')go(1);else if(k==='geri')go(-1);
+  else if(k==='sil'){if(b>a||a>0)put('',b>a?a:a-1,b)}
+  else if(k===','){if(!/[.,]/.test(rest))put(a?',':'0,',a,b)}
+  else if(rest.length<9)put(k,a,b)};
+ const stop=()=>{clearTimeout(hold);hold=0};
+ pad.addEventListener('mousedown',e=>e.preventDefault());pad.addEventListener('contextmenu',e=>e.preventDefault());
+ // Kapatan ve alan değiştiren tuşlar click ile çalışır; yoksa dokunuş alttaki düğmeye geçer.
+ const hizli=k=>k.length===1||k==='sil';
+ pad.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-tus]:enabled')?.dataset.tus;if(!k||!hizli(k))return;key(k);if(k==='sil'){stop();hold=setTimeout(()=>el&&put('',0,el.value.length),500)}});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>pad.addEventListener(t,stop));
+ pad.addEventListener('click',e=>{const k=e.target.closest('[data-tus]:enabled')?.dataset.tus;if(k&&(e.detail===0||!hizli(k)&&pad.contains(bas)))key(k)});
+ const close=()=>{stop();el=null;pad.hidden=true;document.body.classList.remove('padon');document.body.style.paddingBottom='';const w=cw;cw=null;w?.destroy()};
+ document.addEventListener('focusin',e=>{if(!nums.includes(e.target))return;el=e.target;pad.hidden=false;document.body.classList.add('padon');
+  const l=el.closest('label').textContent.trim();$('padl').textContent=l;pad.querySelector('[data-tus=","]').disabled=!!el.dataset.tam;show();
+  const h=pad.offsetHeight;document.body.style.paddingBottom=h+'px';
+  const r=el.getBoundingClientRect(),alt=innerHeight-h-14;if(r.bottom>alt)scrollBy(0,r.bottom-alt);else if(r.top<34)scrollBy(0,r.top-34);
+  // Android geri tuşu yalnız tuşları kapatır
+  if(!cw&&'CloseWatcher' in window){cw=new CloseWatcher();cw.onclose=()=>{cw=null;el?.blur()}}});
+ document.addEventListener('focusout',e=>{if(e.target===el&&!nums.includes(e.relatedTarget))close()});
+ document.addEventListener('click',e=>{if(el&&e.detail&&bas&&!pad.contains(bas)&&!bas.closest('label')?.contains(el))el.blur()});
+}
 boot();view();// Yükleme: tarayıcı bu olayı yalnız uygulama yüklü değilken gönderir. iPhone'da olay yoktur, yol tarif edilir.
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 let ask=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
