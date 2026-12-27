@@ -4,6 +4,7 @@ Kablo kesiti, sigorta, PE ve gerilim düşümü hesabı. Tek bir web uygulaması
 
 - Uygulamanın tamamı `web/` klasöründedir, derleme gerekmez.
 - Üstteki "Uygulamayı yükle" yazısı, uygulama yüklü değilse görünür (Chrome, Edge). iPhone'da Ana Ekrana Ekle yolunu gösterir.
+- İlk ekran basittir: gerilim, güç veya akım, metraj. Kalan ayarlar `#ayrintili` ekranındadır; basit ekran onları standart kabulle hesaplar.
 - Test: `node tests/engine.js`
 - Yayın: `firebase deploy --only hosting`
 - Yazı tipi veya simge değişirse `web/sw.js` içindeki sürümü artır. `index.html` değişikliği kendiliğinden güncellenir.

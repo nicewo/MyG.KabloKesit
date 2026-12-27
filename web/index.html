@@ -63,19 +63,21 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px
 .pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1420)}
 </style>
 <main class="w"><form id="f" autocomplete="off">
-<fieldset><legend>Yük</legend>
+<fieldset><legend id="lg">Yük ve metraj</legend>
 <div class="seg" data-k="sys" role="group" aria-label="Şebeke"></div>
 <div class="seg" data-k="load" role="group" aria-label="Yük tipi"></div>
 <div class="g">
 <label data-if="motor kw"><span id="Pl">Güç (kW)</span><input id="P" inputmode="decimal"></label>
 <label data-if="a">Akım Ib (A)<input id="I" inputmode="decimal"></label>
 <label>Gerilim (V)<input id="U" inputmode="decimal"></label>
-<label data-if="ac">cos φ<input id="cos" inputmode="decimal"></label>
-<label data-if="motor">Verim η (%)<input id="eta" inputmode="decimal"></label>
-<label data-if="motor" class="full">Yol verme<select id="start"><option value="dol">Direkt (yaklaşık 7×In)</option><option value="yd">Yıldız-üçgen (yaklaşık 2,3×In)</option><option value="soft">Softstarter (yaklaşık 3,5×In)</option><option value="vfd">İnverter (yaklaşık 1,5×In)</option></select></label>
-</div><p class="note" data-if="motor">Verim ve cos φ, IE3 4 kutuplu motorun tipik değeriyle dolar. Motor etiketindeki değeri yaz.</p></fieldset>
-<fieldset><legend>Hat ve döşeme</legend><div class="g">
-<label>Uzunluk, tek yön (m)<input id="L" inputmode="decimal"></label>
+<label>Metraj, tek yön (m)<input id="L" inputmode="decimal"></label>
+<label data-adv data-if="ac">cos φ<input id="cos" inputmode="decimal"></label>
+<label data-adv data-if="motor">Verim η (%)<input id="eta" inputmode="decimal"></label>
+<label data-adv data-if="motor" class="full">Yol verme<select id="start"><option value="dol">Direkt (yaklaşık 7×In)</option><option value="yd">Yıldız-üçgen (yaklaşık 2,3×In)</option><option value="soft">Softstarter (yaklaşık 3,5×In)</option><option value="vfd">İnverter (yaklaşık 1,5×In)</option></select></label>
+</div><p class="note" data-adv data-if="motor">Verim ve cos φ, IE3 4 kutuplu motorun tipik değeriyle dolar. Motor etiketindeki değeri yaz.</p></fieldset>
+<div id="simple"><button class="btn pri" id="more" type="button">Ayrıntılı hesapla</button><p class="note" id="asm"></p><p class="note" id="warn"></p></div>
+<button class="btn" id="less" type="button" data-adv>Basit hesaba dön</button>
+<fieldset data-adv><legend>Döşeme ve kablo</legend><div class="g">
 <label><span id="Tl"></span><input id="T" inputmode="decimal"></label>
 <label class="full">Döşeme şekli<select id="met"></select></label>
 <label>Yan yana devre sayısı<input id="grp" inputmode="numeric"></label>
@@ -83,12 +85,12 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px
 <label>Yalıtım<select id="ins"><option value="p">PVC 70 °C (NYY, H07V-K)</option><option value="x">XLPE 90 °C (N2XY, N2XH)</option></select></label>
 <label>İletken<select id="mat"><option value="cu">Bakır</option><option value="al">Alüminyum</option></select></label>
 </div><p class="note">Yan yana devre sayısına bu hattı da kat. Aynı kanalda 3 motor kablosu varsa 3 yaz.</p></fieldset>
-<fieldset><legend>Koruma ve gerilim düşümü</legend><div class="g">
+<fieldset data-adv><legend>Koruma ve gerilim düşümü</legend><div class="g">
 <label class="full">Koruma elemanı<select id="prot"><option value="adj">Motor koruma şalteri / ayarlı termik</option><option value="mcb">Otomatik sigorta / TMŞ (sabit In)</option><option value="gg">gG sigorta (NH, kartuş)</option></select></label>
 <label data-if="fixed">Anma akımı In<select id="In"></select></label>
 <label>İzin verilen düşüm<select id="lim"><option value="1.5">%1,5 aydınlatma, priz</option><option value="3">%3 motor</option><option value="5">%5</option><option value="8">%8</option></select></label>
 </div><p class="note">%1,5 ve %3, Elektrik İç Tesisleri Yönetmeliği madde 57'nin yapı bağlantı kutusundan sonraki sınırlarıdır.</p></fieldset>
-<details id="adv"><summary>Gelişmiş ayarlar</summary><div class="g">
+<details id="adv" data-adv><summary>Gelişmiş ayarlar</summary><div class="g">
 <label>Akım rezervi (%)<input id="rez" inputmode="decimal"></label>
 <label>Pano öncesi düşüm (%)<input id="up" inputmode="decimal"></label>
 <label>Paralel kablo<select id="par"><option value="0">Otomatik</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -101,6 +103,10 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px
 </form>
 
 <style>
+#more{width:100%;min-height:52px;font-size:18px}#simple .note{font-size:15px}#warn{color:var(--or);font-weight:500}#less{margin:0 0 26px}
+.basit [data-adv]{display:none!important}body:not(.basit) #simple{display:none}
+.basit #cab{max-height:200px}.basit .g label:nth-child(4){grid-column:1/-1}
+.basit main{grid-template-columns:minmax(0,1fr);padding-block:24px 48px}
 .why{display:grid;gap:12px;margin-bottom:30px}.why div{display:grid;grid-template-columns:118px minmax(0,1fr) 84px;gap:10px;align-items:center}
 .why i{display:block;height:18px;background:var(--line);border-radius:2px}.why .on i{background:var(--or)}.why .on{font-weight:600}.why b{text-align:right;font-weight:inherit}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:500;color:var(--mut);text-align:right;padding:6px 8px}td{text-align:right;padding:0 8px;height:44px;border-top:1px solid var(--line)}
@@ -111,7 +117,7 @@ td.no{color:var(--or);font-weight:600}.sel td.no{color:inherit;text-decoration:u
 #tips{margin:0 0 30px;padding-left:20px}#tips li{margin-bottom:8px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.hd h2{margin:0}
 </style>
-<div>
+<div data-adv>
 <h2>Kesiti ne belirledi?</h2><div class="why" id="bars"></div>
 <h2>Sahada dikkat</h2><ul id="tips"></ul>
 <div class="hd"><h2>Kesit karşılaştırma</h2><button class="btn" id="auto" type="button">Otomatik seç</button></div>
@@ -130,12 +136,12 @@ td.no{color:var(--or);font-weight:600}.sel td.no{color:inherit;text-decoration:u
 .bar{position:fixed;inset:auto 0 0;background:var(--hero);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:18px}
 @media(min-width:861px){.bar{display:none}.hero{position:relative}}
 </style>
-<section class="list"><div class="w"><h2>Kablo listesi</h2>
+<section class="list" data-adv><div class="w"><h2>Kablo listesi</h2>
 <div class="add"><input id="name" aria-label="Devre adı" placeholder="Devre adı, örn. M1 fan motoru"><button class="btn pri" id="save" type="button">Listeye ekle</button><button class="btn" id="copy" type="button">Excel için kopyala</button></div>
 <div id="items"></div><p id="msg" role="status"></p><textarea id="tsv" hidden readonly aria-label="Kopyalanacak liste"></textarea>
 <p class="note">Liste yalnız bu cihazda saklanır. Akım tabloları IEC 60364-5-52 (EUPEN teknik verisi, 2022), direnç 0,0225 (Cu) ve 0,036 (Al) Ω·mm²/m, reaktans 0,08 mΩ/m. Ön boyutlandırma içindir; çevrim empedansı, kaçak akım koruması ve seçicilik ayrıca kontrol edilir.</p>
 </div></section>
-<div class="bar" id="mini"></div>
+<div class="bar" id="mini" data-adv></div>
 
 <script>
 /*ENGINE*/
@@ -193,13 +199,16 @@ const PE=S=>S<=16?S:S<=35?16:SZ.find(v=>v>=S/2);
 /*END*/
 {
 const $=i=>document.getElementById(i),nf=(v,d=1)=>v.toLocaleString('tr-TR',{maximumFractionDigits:d}),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const DEF={sys:'3',load:'motor',P:'22',I:'40',U:'400',cos:'0,86',eta:'93',start:'dol',L:'60',T:'40',met:'E',grp:'3',soil:'2.5',ins:'p',mat:'cu',prot:'adj',In:'0',lim:'3',rez:'0',up:'0',par:'0',harm:'0',sc:'off',ik:'6',tk:'0,1',i2t:'50000',fix:null,name:''};
+const DEF={sys:'3',load:'motor',P:'22',I:'40',U:'400',cos:'0,86',eta:'93',start:'dol',L:'60',T:'40',met:'B2',grp:'1',soil:'2.5',ins:'p',mat:'cu',prot:'adj',In:'0',lim:'3',rez:'0',up:'0',par:'0',harm:'0',sc:'off',ik:'6',tk:'0,1',i2t:'50000',fix:null,name:''};
 const IDS=Object.keys(DEF).filter(k=>!['sys','load','fix'].includes(k)),KEY='kablo-kesit-v1';
-const SEG={sys:[['3','3 faz'],['3n','3 faz + N'],['1','1 faz'],['dc','DC']],load:[['motor','Motor'],['kw','kW yük'],['a','Akım']]};
-let st={...DEF},list=[],undo=null,last=null;
+const SEG={sys:[['3','3 faz'],['3n','3 faz + N'],['1','1 faz'],['dc','DC']],load:[['motor','Motor (kW)'],['kw','Diğer (kW)'],['a','Akım (A)']]};
+let st={...DEF},list=[],undo=null,last=null,kept=null;
+// Basit ekranda yalnız bunlar girilir; kalan her ayar standart kabule döner ve ekranda yazılır.
+const BASIC=['sys','load','P','I','U','L','name'],simple=()=>location.hash!=='#ayrintili';
+const reset=()=>{const o={...DEF};BASIC.forEach(k=>o[k]=st[k]);st=o;if(st.load==='motor')motor();else{st.prot='mcb';st.cos='0,9';if(st.sys==='1')st.lim='1.5'}};
 const num=v=>parseFloat(String(v).replace(',','.')),persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,list}))}catch{}};
 $('met').innerHTML=MET.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
-document.querySelectorAll('.seg').forEach(s=>s.innerHTML=SEG[s.dataset.k].map(([v,l])=>`<button type="button" data-v="${v}">${l}</button>`).join(''));
+document.querySelectorAll('.seg').forEach(s=>s.innerHTML=SEG[s.dataset.k].map(([v,l])=>`<button type="button" data-v="${v}"${v==='3n'?' id="s3n"':''}>${l}</button>`).join(''));
 const RNG={P:[.01,2000],I:[.01,3000],U:[5,1000],cos:[.1,1],eta:[10,100],L:[.1,20000],T:[-40,80],grp:[1,20],rez:[0,200],up:[0,20],ik:[.05,150],tk:[.001,5],i2t:[1,1e10]};
 const COL={L1:['#8a4b20','#fff'],L2:['#0d0e10','#fff'],L3:['#9aa1a9','#111'],L:['#8a4b20','#fff'],N:['#1f7bff','#fff'],PE:['#2fa84f','#111'],'+':['#d3261f','#fff'],'−':['#f1f1ee','#111']};
 const CORES={'3':['L1','L2','L3','PE'],'3n':['L1','L2','L3','N','PE'],'1':['L','N','PE'],dc:['+','−']};
@@ -218,6 +227,7 @@ function sync(){IDS.forEach(k=>{if($(k)!==document.activeElement)$(k).value=st[k
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',st[b.parentNode.dataset.k]===b.dataset.v))}
 function fillIn(){const l=st.prot==='gg'?GG:STD;if(st.In!=='0'&&!l.includes(+st.In))st.In='0';$('In').innerHTML='<option value="0">Otomatik</option>'+l.map(v=>`<option value="${v}">${v} A</option>`).join('');$('In').value=st.In}
 function render(){
+ document.body.classList.toggle('basit',simple());$('s3n').hidden=simple()&&st.sys!=='3n';
  const D=st.met[0]==='D',on={motor:st.load==='motor',kw:st.load==='kw',a:st.load==='a',ac:st.sys!=='dc',D,fixed:st.prot!=='adj','3n':st.sys==='3n',ik:st.sc==='ik',i2t:st.sc==='i2t'};
  document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!e.dataset.if.split(' ').some(k=>on[k]));
  $('Tl').textContent=D?'Toprak sıcaklığı (°C)':'Ortam sıcaklığı (°C)';$('Pl').textContent=st.load==='motor'?'Motor mil gücü (kW)':'Güç (kW)';
@@ -225,7 +235,7 @@ function render(){
  const p={...st},bad=[];for(const k in RNG){const v=num(st[k]),e=$(k),vis=!e.closest('[hidden]'),ok=v>=RNG[k][0]&&v<=RNG[k][1];p[k]=ok?v:num(DEF[k]);e.setAttribute('aria-invalid',vis&&!ok);if(vis&&!ok)bad.push(`${e.closest('label').textContent.trim()}: ${nf(RNG[k][0],3)} ile ${nf(RNG[k][1])} arası olmalı`)}
  p.grp=Math.round(p.grp);p.In=+st.In;p.par=+st.par;p.lim=+st.lim;
  const o=bad.length?{err:bad[0]}:calc(p);last=null;persist();
- const fail=m=>{$('cable').textContent='Hesaplanamadı';$('why').textContent=m;$('why').className='bad';$('fig').innerHTML=$('bars').innerHTML=$('rows').innerHTML='';$('tips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';$('mini').textContent=m;$('cab').innerHTML=''};
+ const fail=m=>{$('cable').textContent='Hesaplanamadı';$('why').textContent=m;$('why').className='bad';$('fig').innerHTML=$('bars').innerHTML=$('rows').innerHTML='';$('tips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';$('mini').textContent=m;$('cab').innerHTML='';$('asm').textContent=$('warn').textContent=''};
  if(o.err)return fail(o.err);
  let r=o.rows.find(x=>x.S===st.fix);if(!r)st.fix=null;const man=!!r;r??=o.rows.find(x=>x.S===o.S);
  const none=!r;r??=o.rows.at(-1);const S=r.S,ok=r.okI&&r.okU&&r.okK&&!(o.In&&o.In<o.Id-1e-9),cab=desc(st.sys,S,o.n,st.met);
@@ -256,6 +266,8 @@ function render(){
  if(st.ins==='x')tp.push('XLPE damar 90 °C\'ye çıkar. Klemens ve şalterin bu sıcaklığa uygun olduğunu kontrol et; değilse 70 °C ile hesapla.');
  $('tips').innerHTML=tp.map(x=>`<li>${x}</li>`).join('');
  $('mini').innerHTML=`<span>${cab} mm²</span><span class="${ok?'':'bad'}">${ok?'%'+nf(r.du,2):'Yetersiz'}</span>`;
+ $('asm').textContent=`Kabul edilen: ${st.mat==='cu'?'bakır':'alüminyum'} ${st.ins==='p'?'PVC':'XLPE'} çok damarlı kablo, boru veya kapalı kanal içinde tek başına, ortam ${st.T} °C${o.dc?'':`, cos φ ${st.cos}`}, düşüm en çok %${nf(p.lim)}. Koşulun farklıysa ayrıntılı hesapla.`;
+ $('warn').textContent=r.dst>10?`Direkt kalkışta düşüm yaklaşık %${nf(r.dst,0)}; motor zor kalkabilir. Ayrıntılı hesaptan kesiti büyüt veya yol vermeyi değiştir.`:'';
  last={cab:cab+' mm²',Ib:nf(o.Ib),prot,L:st.L,du:nf(r.du,2),iz:nf(r.iz),met:MET.find(m=>m[0]===st.met)[1],ins:(st.mat==='cu'?'Cu ':'Al ')+(st.ins==='p'?'PVC':'XLPE'),ok};
 }
 function items(){$('items').innerHTML=list.length?list.map((x,i)=>`<div class="it"><b>${esc(x.name)}</b><div class="c"><b>${esc(x.r.cab)}</b><p>${esc(x.r.Ib)} A, ${esc(x.r.prot)}, ${esc(x.r.L)} m, %${esc(x.r.du)}${x.r.ok?'':', yetersiz'}</p></div><div class="a"><button class="btn" type="button" data-o="${i}">Aç</button><button class="btn" type="button" data-d="${i}">Sil</button></div></div>`).join(''):'<p>Henüz devre yok. Hesabı yapıp ad ver ve listeye ekle.</p>';$('copy').hidden=!list.length}
@@ -263,11 +275,13 @@ const say=(m,u)=>{$('msg').textContent=m;if(u){const b=document.createElement('b
 $('f').onsubmit=e=>e.preventDefault();
 const motor=()=>{const P=num(st.P);if(!(P>0))return;const m=MOT.reduce((a,b)=>Math.abs(Math.log(b[0]/P))<Math.abs(Math.log(a[0]/P))?b:a);st.eta=nf(m[1]);st.cos=nf(m[2],2)};
 document.addEventListener('input',e=>{const k=e.target.id;if(!IDS.includes(k))return;const was=st.met;st[k]=e.target.value;if(k==='name'){persist();return}
- if(k==='P'&&st.load==='motor')motor();if(k==='met'&&(was[0]==='D')!==(st.met[0]==='D'))st.T=st.met[0]==='D'?'20':'40';render()});
+ kept=null;if(simple())reset();if(k==='P'&&st.load==='motor')motor();if(k==='met'&&(was[0]==='D')!==(st.met[0]==='D'))st.T=st.met[0]==='D'?'20':'40';render()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('.seg');
  if(g){const k=g.dataset.k;if(st[k]===b.dataset.v)return;st[k]=b.dataset.v;if(k==='sys'){st.U={'3':'400','3n':'400','1':'230',dc:'24'}[st.sys];if(st.sys==='dc'&&st.load==='motor')st.start='dol'}
-  if(k==='load'){if(st.load==='motor'){motor();st.prot='adj';st.lim='3'}else{st.prot='mcb';st.cos='0,9'}}render()}
+  if(k==='load'){if(st.load==='motor'){motor();st.prot='adj';st.lim='3'}else{st.prot='mcb';st.cos='0,9'}}kept=null;if(simple())reset();render()}
  else if(b.dataset.s){st.fix=+b.dataset.s;render();$('rows').querySelector(`[data-s="${st.fix}"]`)?.focus({preventScroll:true})}
+ else if(b.id==='more')location.hash='ayrintili';
+ else if(b.id==='less'){if(history.state?.kk)history.back();else location.hash=''}
  else if(b.id==='auto'){st.fix=null;render()}
  else if(b.id==='save'){if(!last)return say('Önce girişleri düzelt.');list.push({name:st.name.trim()||'Devre '+(list.length+1),st:{...st},r:last});st.name='';$('name').value='';items();persist();say('Listeye eklendi.')}
  else if(b.dataset.o){st={...DEF,...list[b.dataset.o].st};render();scrollTo({top:0})}
@@ -275,7 +289,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='copy'){const c=s=>/^[=+@-]/.test(s)?"'"+s:s,tx=[['Devre','Kablo','İletken','Ib (A)','Koruma','Iz (A)','Uzunluk (m)','Düşüm (%)','Döşeme','Durum'],...list.map(x=>[c(x.name.replace(/[\t\n]/g,' ')),x.r.cab,x.r.ins,x.r.Ib,x.r.prot,x.r.iz,x.r.L,x.r.du,x.r.met,x.r.ok?'Uygun':'Yetersiz'])].map(a=>a.join('\t')).join('\n');
   const f=()=>{$('tsv').hidden=false;$('tsv').value=tx;$('tsv').select();say('Kopyalama engellendi. Aşağıdaki metni elle kopyala.')};try{navigator.clipboard.writeText(tx).then(()=>say('Kopyalandı. Excel\'de bir hücreye yapıştır.'),f)}catch{f()}}
 });
-const boot=d=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');st={...DEF,...s.st};list=Array.isArray(s.list)?s.list:[]}catch{}if(d?.st){st={...DEF,...d.st};if(d.list)list=d.list}$('name').value=st.name;render();items()};
+const boot=d=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');st={...DEF,...s.st};list=Array.isArray(s.list)?s.list:[]}catch{}if(d?.st){st={...DEF,...d.st};if(d.list)list=d.list}$('name').value=st.name;if(simple())reset();render();items()};
+// Geri tuşu ayrıntıdan basit ekrana döner. Değer değişmeden yeniden girilirse ayrıntı ayarları korunur.
+addEventListener('hashchange',()=>{if(simple()){kept={...st};reset()}else{history.replaceState({kk:1},'');if(kept)st=kept}render();scrollTo(0,0)});
+document.addEventListener('focusin',e=>{if(e.target.matches('#f input'))e.target.select()});
 boot();// Yükleme: tarayıcı bu olayı yalnız uygulama yüklü değilken gönderir. iPhone'da olay yoktur, yol tarif edilir.
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 let ask=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
