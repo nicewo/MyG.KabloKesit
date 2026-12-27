@@ -1,24 +1,12 @@
 # MyG Kablo Kesit
 
-Kablo kesiti, sigorta, PE ve gerilim düşümü hesabı. İnternetsiz çalışır.
+Kablo kesiti, sigorta, PE ve gerilim düşümü hesabı. Tek bir web uygulamasıdır; telefona ve bilgisayara tarayıcıdan yüklenir, sonra internetsiz çalışır.
 
-| Sürüm | Klasör | Açıklama |
-|---|---|---|
-| Web (PWA) | `web/` | Uygulamanın tamamı. Derleme gerektirmez, tarayıcıdan kurulabilir. |
-| Android APK | `android/` | `web/` klasörünü WebView ile açar. Android 7+, internet izni yok. |
-| Windows EXE | `windows/` | `web/` klasörünü WebView2 ile açar. Tek dosya, .NET kurulumu gerekmez. |
-
-Hesap veya görünüm yalnız `web/index.html` içinde değişir; üç sürüm de onu kullanır.
-
-## Derleme (depo kökünde)
-
-    node tests/engine.js
-    dotnet publish windows -c Release -o cikti
-    cd android; ./gradlew assembleRelease
-
-APK imzası için `MYG_KEYSTORE_FILE` ve `MYG_KEYSTORE_PASSWORD` ortam değişkenleri gerekir. İmza dosyası depoda yoktur. Kaybolursa kurulu uygulama güncellenemez.
-
-Yeni sürümde `versionCode`/`versionName` (`android/app/build.gradle.kts`), `Version` (`windows/MyG.KabloKesit.csproj`) ve `web/sw.js` içindeki sürüm artırılır.
+- Uygulamanın tamamı `web/` klasöründedir, derleme gerekmez.
+- Üstteki "Uygulamayı yükle" yazısı, uygulama yüklü değilse görünür (Chrome, Edge). iPhone'da Ana Ekrana Ekle yolunu gösterir.
+- Test: `node tests/engine.js`
+- Yayın: `firebase deploy --only hosting`
+- Yazı tipi veya simge değişirse `web/sw.js` içindeki sürümü artır. `index.html` değişikliği kendiliğinden güncellenir.
 
 ## Kaynaklar ve sınırlar
 

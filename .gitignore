@@ -1,10 +1,4 @@
-bin/
-obj/
-build/
-.gradle/
-cikti/
-local.properties
-*.jks
+.firebase/
 *.log
 .vs/
 .idea/

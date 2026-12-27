@@ -1,9 +1,9 @@
-// Sayfa önce ağdan (güncel sürüm), ağ yoksa önbellekten; diğer dosyalar önbellekten gelir.
+// Sayfa önce ağdan (güncel sürüm), ağ yoksa veya 3 sn'de cevap vermezse önbellekten; diğer dosyalar önbellekten gelir.
 // Yazı tipi veya simge değişirse sürümü artır.
-const C='kablo-kesit-1.0.0',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','fonts.css',
+const C='kablo-kesit-1.1.0',F=['./','manifest.webmanifest','icon-192.png','icon-512.png','fonts.css',
 ...['latin','latin-ext'].flatMap(s=>[...[400,500,600].map(w=>`fonts/barlow-${s}-${w}-normal.woff2`),...[600,700].map(w=>`fonts/barlow-semi-condensed-${s}-${w}-normal.woff2`)])];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('kablo-kesit-')&&x!==C).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
- if(r.mode==='navigate')e.respondWith(fetch(r).then(x=>{if(x.ok){const y=x.clone();caches.open(C).then(c=>c.put('./',y))}return x}).catch(()=>caches.match('./')));
+ if(r.mode==='navigate')e.respondWith(fetch(r,{signal:AbortSignal.timeout(3000)}).then(x=>{if(x.ok){const y=x.clone();caches.open(C).then(c=>c.put('./',y))}return x}).catch(()=>caches.match('./').then(x=>x||fetch(r))));
  else e.respondWith(caches.match(r).then(x=>x||fetch(r)))});
