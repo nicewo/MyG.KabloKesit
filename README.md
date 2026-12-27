@@ -5,6 +5,8 @@ Kablo kesiti, sigorta, PE, gerilim düşümü ve rezistans teli hesabı. Tek bir
 - Uygulamanın tamamı `web/` klasöründedir, derleme gerekmez.
 - Üstteki "Uygulamayı yükle" yazısı, uygulama yüklü değilse görünür (Chrome, Edge). iPhone'da Ana Ekrana Ekle yolunu gösterir.
 - Kablo kesiti: ayrıntı kapalıyken varsayılan değerlerle, açıkken ayrıntıdaki değerlerle hesaplar.
+- Üst özette gerilim düşümü sınırı değiştirilebilir (%1,5, %3, %5, %8 veya 0,5-20 arası başka bir değer); yükteki gerilim ve kablonun doluluğu görünür.
+- Damar sıcaklığı (açık havada ve seçili döşemede; IEC 60287 yük oranı yaklaşımı, dış kılıf daha serindir) ve 20 °C damar direnci (IEC 60228 sınıf 2) tahmini olarak gösterilir.
 - Rezistans (`#rezistans`): güç, akım veya dirençten tel boyu, ağırlığı ve sarım ölçüleri.
 - Dokunmatik cihazda sayı alanları telefon klavyesini açmaz, uygulamanın kendi sayı tuşlarını kullanır.
 - Test: `node tests/engine.js`

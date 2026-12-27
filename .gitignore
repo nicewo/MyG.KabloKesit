@@ -2,3 +2,5 @@
 *.log
 .vs/
 .idea/
+
+logs/

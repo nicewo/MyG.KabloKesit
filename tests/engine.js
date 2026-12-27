@@ -1,6 +1,6 @@
 const h=require('fs').readFileSync(__dirname+'/../web/index.html','utf8');
 const e=h.split('/*ENGINE*/')[1].split('/*END*/')[0];
-const {calc,A,SZ,GR,PE}=new Function(e+';return{calc,A,SZ,GR,PE}')();
+const {calc,heat,A,SZ,GR,PE}=new Function(e+';return{calc,heat,A,SZ,GR,PE}')();
 let bad=0;for(const m in A)for(const c in A[m])for(const k in A[m][c]){const a=A[m][c][k],L=m=='F'?10:c=='cu'?16:11;if(a.length!=L||a.some((v,i)=>i&&v<=a[i-1])){bad++;console.log('TAB',m,c,k,a.length)}
  const q=k[0]+'3';if(k[1]=='2'&&a.some((v,i)=>v<=A[m][c][q][i])){bad++;console.log('2<3',m,c,k)}
  if(k[0]=='p'&&a.some((v,i)=>v>=A[m][c]['x'+k[1]][i])){bad++;console.log('p>x',m,c,k)}}
@@ -12,6 +12,8 @@ s('dc',{sys:'dc',load:'a',I:5,U:24,L:15,T:30,grp:1,prot:'mcb'});s('400A',{load:'
 console.log('bad',bad,[16,25,35,50,70,95,120,150,185,240,300].map(PE).join());
 const o=calc(b),r=o.rows.find(x=>x.S===o.S);
 if(bad||o.S!==10||Math.abs(o.Ib-39.7)>.05||Math.abs(r.iz-42.8)>.05||Math.abs(r.du-2.04)>.01){console.error('TEST BAŞARISIZ');process.exit(1)}
+const q=heat(b,o,r),o2=calc({...b,lim:2}),r2=o2.rows.find(x=>x.S===o2.S),ust=heat(b,o,o.rows[0]);
+if(Math.abs(q.air.th-57.4)>.3||Math.abs(q.here.th-65.8)>.3||q.air.over||q.here.over||Math.abs(q.R-.1098)>.0002||Math.abs(2*q.R-.2196)>.0002||!ust.air.over||!ust.here.over||!(o2.S>10)||!(r2.du<=2)){console.error('ISINMA / DİRENÇ / SINIR TESTİ BAŞARISIZ',q,ust,o2.S);process.exit(1)}
 const {calcR}=new Function(h.split('/*REZ*/')[1].split('/*ENDR*/')[0]+';return{calcR}')();
 const z=calcR({conn:'1',by:'p',V:3,U:230,w:'a1',d:1.5,T:1000,c:'ssr',p:'k',m:9,n:1,b:0}),yk=(a,b,t)=>Math.abs(a-b)<=t;
 const y=calcR({conn:'y',by:'p',V:18,U:400,w:'a1',d:2.5,T:1000,c:'ssr',p:'k',m:0,n:1,b:0}),t3=calcR({conn:'d',by:'a',V:y.I,U:400,w:'a1',d:2.5,T:1000,c:'ssr',p:'k',m:0,n:1,b:0}),dr=calcR({conn:'d',by:'r',V:t3.R,U:400,w:'a1',d:2.5,T:1000,c:'ssr',p:'k',m:0,n:1,b:0});
