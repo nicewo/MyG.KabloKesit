@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Kablo kesit hesabı</title>
-<meta name="description" content="IEC 60364-5-52 tablolarıyla kablo kesiti, sigorta ve gerilim düşümü hesabı. İnternetsiz çalışır.">
+<title>Kablo kesiti ve rezistans hesabı</title>
+<meta name="description" content="Kablo kesiti, sigorta, gerilim düşümü ve rezistans teli hesabı. İnternetsiz çalışır.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fonts.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -22,26 +22,32 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 
 <style>
-.hero{background:var(--hero);color:#fff;padding-block:18px 26px}
+.hero{background:var(--hero);color:#fff;padding-block:8px 26px}
 .hero h1{font-size:20px;font-weight:600;color:#c9d0d8}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav{display:flex;gap:22px}nav a{display:flex;align-items:center;min-height:44px;color:#c0c8d1;text-decoration:none;font:600 20px/1 "Barlow Semi Condensed",Barlow,sans-serif;border-bottom:3px solid transparent}nav a[aria-current]{color:#fff;border-color:#5a9dff}
+.rez .vk,body:not(.rez) .vr{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}#inst{min-height:44px;margin-block:-11px;padding:0;border:0;background:none;color:#c9d0d8;font-size:15px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}#ios{margin-top:8px;font-size:15px;color:#e3e7ec}
 .hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px 32px;align-items:center}
 .big{font-size:clamp(38px,8.5vw,82px);font-weight:700;margin-top:10px}
 .big small{font-size:.4em;font-weight:600;color:#c9d0d8}
-#why{margin-top:10px;font-size:17px;max-width:46ch;color:#e3e7ec}
+#why,#rwhy{margin-top:10px;font-size:17px;max-width:46ch;color:#e3e7ec}
 .bad{color:#ffab6b!important}
-#cab{width:100%;height:auto;max-height:350px;display:block}
+#cab,#coil{width:100%;height:auto;max-height:350px;display:block}
 .fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin-top:20px;padding-top:16px;border-top:1px solid #4b535e}
 .fig div span{display:block;font-size:14px;color:#c0c8d1}
 .fig div b{font:600 25px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}
-@media(max-width:700px){.hg{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}.big{font-size:clamp(30px,9.4vw,60px)}.fig{grid-template-columns:repeat(2,minmax(0,1fr))}#why{font-size:16px}}
+@media(max-width:700px){.hg{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}.big{font-size:clamp(30px,9.4vw,60px)}.fig{grid-template-columns:repeat(2,minmax(0,1fr))}#why,#rwhy{font-size:16px}}
 </style>
 <header class="hero"><div class="w">
-<div class="top"><h1>Kablo kesit hesabı</h1><button id="inst" type="button" hidden>Uygulamayı yükle</button></div>
+<h1 class="sr">Kablo kesiti ve rezistans hesabı</h1>
+<div class="top"><nav aria-label="Hesap seçimi"><a href="#kablo" id="tk">Kablo kesiti</a><a href="#rezistans" id="tr">Rezistans</a></nav><button id="inst" type="button" hidden>Yükle</button></div>
 <p id="ios" hidden>Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
-<div class="hg"><div aria-live="polite"><div class="big" id="cable"></div><p id="why"></p></div>
+<div class="hg vk"><div aria-live="polite"><div class="big" id="cable"></div><p id="why"></p></div>
 <svg id="cab" viewBox="-110 -110 220 220" role="img" aria-label="Kablonun damar düzeni"></svg></div>
-<div class="fig" id="fig"></div>
+<div class="fig vk" id="fig"></div>
+<div class="hg vr"><div aria-live="polite"><div class="big" id="rbig"></div><p id="rwhy"></p></div>
+<svg id="coil" viewBox="-110 -80 220 160" role="img" aria-label="Rezistans sarımının yandan görünüşü"></svg></div>
+<div class="fig vr" id="rfig"></div>
 </div></header>
 
 <style>
@@ -62,7 +68,7 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px
 .btn{min-height:46px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--field);font-weight:600}
 .pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1420)}
 </style>
-<main class="w"><form id="f" autocomplete="off">
+<main class="w vk"><form id="f" autocomplete="off">
 <fieldset><legend id="lg">Yük ve metraj</legend>
 <div class="seg" data-k="sys" role="group" aria-label="Şebeke"></div>
 <div class="seg" data-k="load" role="group" aria-label="Yük tipi"></div>
@@ -75,8 +81,8 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px
 <label data-adv data-if="motor">Verim η (%)<input id="eta" inputmode="decimal"></label>
 <label data-adv data-if="motor" class="full">Yol verme<select id="start"><option value="dol">Direkt (yaklaşık 7×In)</option><option value="yd">Yıldız-üçgen (yaklaşık 2,3×In)</option><option value="soft">Softstarter (yaklaşık 3,5×In)</option><option value="vfd">İnverter (yaklaşık 1,5×In)</option></select></label>
 </div><p class="note" data-adv data-if="motor">Verim ve cos φ, IE3 4 kutuplu motorun tipik değeriyle dolar. Motor etiketindeki değeri yaz.</p></fieldset>
-<div id="simple"><button class="btn pri" id="more" type="button">Ayrıntılı hesapla</button><p class="note" id="asm"></p><p class="note" id="warn"></p></div>
-<button class="btn" id="less" type="button" data-adv>Basit hesaba dön</button>
+<div id="simple"><button class="btn pri" id="more" type="button" aria-expanded="false">Ayrıntılı hesapla</button><p class="note" id="asm"></p><p class="note" id="warn"></p></div>
+<button class="btn" id="less" type="button" data-adv>Ayrıntıyı varsayılana döndür</button>
 <fieldset data-adv><legend>Döşeme ve kablo</legend><div class="g">
 <label><span id="Tl"></span><input id="T" inputmode="decimal"></label>
 <label class="full">Döşeme şekli<select id="met"></select></label>
@@ -103,10 +109,10 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px
 </form>
 
 <style>
-#more{width:100%;min-height:52px;font-size:18px}#simple .note{font-size:15px}#warn{color:var(--or);font-weight:500}#less{margin:0 0 26px}
-.basit [data-adv]{display:none!important}body:not(.basit) #simple{display:none}
-.basit #cab{max-height:200px}.basit .g label:nth-child(4){grid-column:1/-1}
-.basit main{grid-template-columns:minmax(0,1fr);padding-block:24px 48px}
+#rcopy,#rcab,#more{width:100%;min-height:52px;font-size:18px}#simple .note{font-size:15px}#warn{color:var(--or);font-weight:500}#less{margin:0 0 26px}
+.basit [data-adv]{display:none!important}#simple{margin-bottom:26px}body:not(.basit) #more{background:var(--field);color:var(--ink);border-color:var(--line)}
+.basit #cab,#coil{max-height:200px}.basit .g label:nth-child(4){grid-column:1/-1}
+.basit main.vk{grid-template-columns:minmax(0,1fr);padding-block:24px 48px}
 .why{display:grid;gap:12px;margin-bottom:30px}.why div{display:grid;grid-template-columns:118px minmax(0,1fr) 84px;gap:10px;align-items:center}
 .why i{display:block;height:18px;background:var(--line);border-radius:2px}.why .on i{background:var(--or)}.why .on{font-weight:600}.why b{text-align:right;font-weight:inherit}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:500;color:var(--mut);text-align:right;padding:6px 8px}td{text-align:right;padding:0 8px;height:44px;border-top:1px solid var(--line)}
@@ -136,12 +142,47 @@ td.no{color:var(--or);font-weight:600}.sel td.no{color:inherit;text-decoration:u
 .bar{position:fixed;inset:auto 0 0;background:var(--hero);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:18px}
 @media(min-width:861px){.bar{display:none}.hero{position:relative}}
 </style>
-<section class="list" data-adv><div class="w"><h2>Kablo listesi</h2>
+<style>
+#rcopy,#rcab{margin-bottom:12px}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;margin:0 0 30px}.dl dt{font-size:14px;color:var(--mut)}.dl dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}
+@media(max-width:480px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#rrows tr.sel td{background:var(--blue);color:light-dark(#fff,#0c1420);font-weight:600}#rrows button{border:0;background:none;width:100%;min-height:44px;text-align:left;padding:0 8px;font-weight:600}
+#rtips{margin:0 0 30px;padding-left:20px}#rtips li{margin-bottom:8px}.unit{padding-bottom:24px}
+</style>
+<main class="w vr"><form id="rf" autocomplete="off">
+<fieldset><legend>İstenen değer</legend>
+<div class="seg" data-r="conn" role="group" aria-label="Bağlantı"></div>
+<div class="seg" data-r="by" role="group" aria-label="Neye göre"></div>
+<div class="g"><label><span id="rVl"></span><input id="r_V" inputmode="decimal"></label>
+<label><span id="rUl"></span><input id="r_U" inputmode="decimal"></label></div></fieldset>
+<fieldset><legend>Tel</legend><div class="g">
+<label class="full">Tel tipi<select id="r_w"></select></label>
+<label>Tel çapı (mm)<input id="r_d" inputmode="decimal" placeholder="Otomatik"></label>
+<label>Fırın sıcaklığı (°C)<input id="r_T" inputmode="decimal"></label>
+<label class="full">Kontrol<select id="r_c"><option value="ssr">SSR veya tristör</option><option value="kont">Kontaktör, aç-kapa</option></select></label></div></fieldset>
+<fieldset><legend>Sarım</legend><div class="g">
+<label class="full">Yerleşim<select id="r_p"><option value="k">Kanal içinde</option><option value="b">Seramik boru üstünde</option></select></label>
+<label>Mil çapı (mm)<input id="r_m" inputmode="decimal" placeholder="Otomatik"></label>
+<label>Kaç sıraya bölünecek<input id="r_n" inputmode="numeric"></label>
+<label class="full">Bir sıranın yerleşeceği boy (mm)<input id="r_b" inputmode="decimal" placeholder="Otomatik"></label></div>
+<p class="note">Boş bıraktığın çap ve boyu uygulama önerir. Üç fazda sıra sayısı bir faz içindir, sıralar seri bağlanır.</p></fieldset>
+</form>
+<div>
+<h2 id="rh">Sarım ölçüleri</h2><dl class="dl" id="rdl"></dl>
+<button class="btn pri" id="rcab" type="button">Bu rezistansın kablosunu hesapla</button>
+<button class="btn" id="rcopy" type="button">Sonucu kopyala</button><p class="note" id="rmsg" role="status" style="margin:0 0 24px"></p>
+<h2>Sahada dikkat</h2><ul id="rtips"></ul>
+<h2>Tel çapı karşılaştırma</h2>
+<table><thead><tr><th>Çap (mm)</th><th>Tel (m)</th><th>Tel (kg)</th><th>W/cm²</th></tr></thead><tbody id="rrows"></tbody></table>
+<p class="note">Çapa dokununca o tel seçilir. Turuncu yüzey yükü sınırı geçiyor. Metre ve kg toplamdır.</p>
+<p class="note">Fırın dışında, açık havada çalışacaksa ortam sıcaklığını yaz. Tel verileri Kanthal malzeme tablolarından. Yüzey yükü sınırı 1000 °C'de 3,5 W/cm² alınır, tel sınırına yaklaştıkça düşürülür. Tel sıcaklığı ışıma hesabıyla tahmindir. Mil ölçüsünde yaylanma payı yoktur; kısa bir deneme sar.</p>
+</div></main>
+<section class="list vk" data-adv><div class="w"><h2>Kablo listesi</h2>
 <div class="add"><input id="name" aria-label="Devre adı" placeholder="Devre adı, örn. M1 fan motoru"><button class="btn pri" id="save" type="button">Listeye ekle</button><button class="btn" id="copy" type="button">Excel için kopyala</button></div>
 <div id="items"></div><p id="msg" role="status"></p><textarea id="tsv" hidden readonly aria-label="Kopyalanacak liste"></textarea>
 <p class="note">Liste yalnız bu cihazda saklanır. Akım tabloları IEC 60364-5-52 (EUPEN teknik verisi, 2022), direnç 0,0225 (Cu) ve 0,036 (Al) Ω·mm²/m, reaktans 0,08 mΩ/m. Ön boyutlandırma içindir; çevrim empedansı, kaçak akım koruması ve seçicilik ayrıca kontrol edilir.</p>
 </div></section>
-<div class="bar" id="mini" data-adv></div>
+<div class="bar vk" id="mini" data-adv></div>
 
 <script>
 /*ENGINE*/
@@ -197,18 +238,44 @@ function calc(p){
 }
 const PE=S=>S<=16?S:S<=35?16:SZ.find(v=>v>=S/2);
 /*END*/
+/*REZ*/
+// ad, özdirenç Ω·mm²/m, yoğunluk g/cm³, en yüksek sürekli tel sıcaklığı, Ct (20, 100, 200 ... °C)
+const WIRE={
+a1:['Kanthal A-1 (CrAl 22/5,8), 1400 °C',1.45,7.1,1400,[1,1,1,1,1,1.01,1.02,1.02,1.03,1.03,1.04,1.04,1.04,1.04,1.05]],
+af:['Kanthal AF (CrAl 22/5,3), 1300 °C',1.39,7.15,1300,[1,1,1.01,1.01,1.02,1.03,1.04,1.04,1.05,1.05,1.06,1.06,1.06,1.07]],
+d:['Kanthal D (CrAl 22/4,8), 1300 °C',1.35,7.25,1300,[1,1,1.01,1.01,1.02,1.03,1.04,1.05,1.06,1.06,1.07,1.07,1.08,1.08]],
+n80:['Krom nikel 80/20, 1200 °C',1.09,8.3,1200,[1,1.01,1.02,1.03,1.04,1.05,1.04,1.04,1.04,1.04,1.05,1.06,1.07]],
+n60:['Krom nikel 60/15, 1150 °C',1.11,8.2,1150,[1,1.02,1.04,1.05,1.06,1.08,1.09,1.09,1.1,1.1,1.11,1.12,1.13]]};
+const DIA=[.3,.4,.5,.6,.7,.8,.9,1,1.2,1.4,1.5,1.6,1.8,2,2.2,2.5,2.8,3,3.2,3.5,4,4.5,5,5.5,6,6.5,7,8];
+const ctAt=(c,T)=>{const x=Math.min(T/100,c.length-1),i=Math.floor(Math.max(0,x));return i>=c.length-1?c.at(-1):c[i]+(c[i+1]-c[i])*(x-i)};
+function calcR(q){
+ const [,rho,den,Tm,c]=WIRE[q.w],k=q.conn==='1'?1:3,Ue=q.conn==='y'?q.U/Math.sqrt(3):q.U;
+ const a=Math.min(1000,Tm-300),b=Tm-100,hot=q.T>b,lim=(q.T<=a?3.5:hot?1:3.5-2.5*(q.T-a)/(b-a))*(q.c==='kont'?.8:1);
+ const one=d=>{const A=Math.PI*d*d/4;let Te=q.T,ct,R,P,L,w;
+  for(let i=0;i<20;i++){ct=ctAt(c,Te);
+   if(q.by==='r'){R=q.V;P=Ue*Ue/(R*ct)}else{P=q.by==='p'?q.V*1000/k:Ue*(q.conn==='d'?q.V/Math.sqrt(3):q.V);R=Ue*Ue/P/ct}
+   L=R*A/rho;w=P/(Math.PI*d*L*10);Te=((q.T+273)**4+w*1e4/(.7*5.67e-8))**.25-273}
+  return{d,A,R,P,L,w,Te,ct,m:L*k,kg:L*A*den*k/1000,ok:w<=lim+1e-9}};
+ const rows=DIA.map(one),rec=rows.find(x=>x.ok)||null,s=q.d?one(q.d):rec||rows.at(-1);
+ const Pt=s.P*k,I=q.conn==='1'?s.P/Ue:Pt/(Math.sqrt(3)*q.U);
+ const tube=q.p==='b',mil=q.m||Math.max(1,Math.round((tube?12:6)*s.d-2*s.d)),D=mil+2*s.d,Dm=mil+s.d;
+ const N=s.L*1000/Math.hypot(Math.PI*Dm,s.d),n=N/q.n,min=tube?3:2,len=q.b||n*s.d*(tube?3:2.5),pitch=len/n;
+ return{...s,k,Ue,Pt,I,lim,hot,Tm,rows,rec,mil,D,N,n,min,tube,len,pitch,close:n*s.d,ratio:D/s.d}
+}
+/*ENDR*/
 {
 const $=i=>document.getElementById(i),nf=(v,d=1)=>v.toLocaleString('tr-TR',{maximumFractionDigits:d}),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const DEF={sys:'3',load:'motor',P:'22',I:'40',U:'400',cos:'0,86',eta:'93',start:'dol',L:'60',T:'40',met:'B2',grp:'1',soil:'2.5',ins:'p',mat:'cu',prot:'adj',In:'0',lim:'3',rez:'0',up:'0',par:'0',harm:'0',sc:'off',ik:'6',tk:'0,1',i2t:'50000',fix:null,name:''};
 const IDS=Object.keys(DEF).filter(k=>!['sys','load','fix'].includes(k)),KEY='kablo-kesit-v1';
 const SEG={sys:[['3','3 faz'],['3n','3 faz + N'],['1','1 faz'],['dc','DC']],load:[['motor','Motor (kW)'],['kw','Diğer (kW)'],['a','Akım (A)']]};
-let st={...DEF},list=[],undo=null,last=null,kept=null;
-// Basit ekranda yalnız bunlar girilir; kalan her ayar standart kabule döner ve ekranda yazılır.
-const BASIC=['sys','load','P','I','U','L','name'],simple=()=>location.hash!=='#ayrintili';
-const reset=()=>{const o={...DEF};BASIC.forEach(k=>o[k]=st[k]);st=o;if(st.load==='motor')motor();else{st.prot='mcb';st.cos='0,9';if(st.sys==='1')st.lim='1.5'}};
+let st={...DEF},list=[],undo=null,last=null;
+// Ayrıntı kapalıyken yalnız BASIC alanları kullanılır, kalan ayarlar varsayılandır. Ayrıntıdaki değerler silinmez.
+const BASIC=['sys','load','P','I','U','L','name'];let open=false;
+const typ=o=>{const P=num(o.P);if(!(P>0))return;const m=MOT.reduce((a,b)=>Math.abs(Math.log(b[0]/P))<Math.abs(Math.log(a[0]/P))?b:a);o.eta=nf(m[1]);o.cos=nf(m[2],2)};
+const basic=()=>{const o={...DEF};BASIC.forEach(k=>o[k]=st[k]);if(st.load==='motor')typ(o);else{o.prot='mcb';o.cos='0,9';if(st.sys==='1')o.lim='1.5'}return o};
 const num=v=>parseFloat(String(v).replace(',','.')),persist=()=>{try{localStorage.setItem(KEY,JSON.stringify({st,list}))}catch{}};
 $('met').innerHTML=MET.map(m=>`<option value="${m[0]}">${m[1]}</option>`).join('');
-document.querySelectorAll('.seg').forEach(s=>s.innerHTML=SEG[s.dataset.k].map(([v,l])=>`<button type="button" data-v="${v}"${v==='3n'?' id="s3n"':''}>${l}</button>`).join(''));
+document.querySelectorAll('.seg[data-k]').forEach(s=>s.innerHTML=SEG[s.dataset.k].map(([v,l])=>`<button type="button" data-v="${v}"${v==='3n'?' id="s3n"':''}>${l}</button>`).join(''));
 const RNG={P:[.01,2000],I:[.01,3000],U:[5,1000],cos:[.1,1],eta:[10,100],L:[.1,20000],T:[-40,80],grp:[1,20],rez:[0,200],up:[0,20],ik:[.05,150],tk:[.001,5],i2t:[1,1e10]};
 const COL={L1:['#8a4b20','#fff'],L2:['#0d0e10','#fff'],L3:['#9aa1a9','#111'],L:['#8a4b20','#fff'],N:['#1f7bff','#fff'],PE:['#2fa84f','#111'],'+':['#d3261f','#fff'],'−':['#f1f1ee','#111']};
 const CORES={'3':['L1','L2','L3','PE'],'3n':['L1','L2','L3','N','PE'],'1':['L','N','PE'],dc:['+','−']};
@@ -224,17 +291,18 @@ function draw(sys,S,met){const c=CORES[sys],n=c.length,sp=met==='B1'||met==='F',
   h+=`<circle r="${cc}" fill="url(#m)"/><text text-anchor="middle" dy=".36em" font-size="${Math.min(20,cc*.95)}" font-weight="600" fill="#1b1209">${x}</text></g>`});
  $('cab').innerHTML=h}
 function sync(){IDS.forEach(k=>{if($(k)!==document.activeElement)$(k).value=st[k]});if($('par').value!==st.par)$('par').value=st.par;
- document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',st[b.parentNode.dataset.k]===b.dataset.v))}
+ document.querySelectorAll('.seg[data-k] button').forEach(b=>b.setAttribute('aria-pressed',st[b.parentNode.dataset.k]===b.dataset.v))}
 function fillIn(){const l=st.prot==='gg'?GG:STD;if(st.In!=='0'&&!l.includes(+st.In))st.In='0';$('In').innerHTML='<option value="0">Otomatik</option>'+l.map(v=>`<option value="${v}">${v} A</option>`).join('');$('In').value=st.In}
-function render(){
- document.body.classList.toggle('basit',simple());$('s3n').hidden=simple()&&st.sys!=='3n';
+function render(){persist();const real=st;if(!open)st=basic();try{paint()}finally{st=real}}
+function paint(){
+ document.body.classList.toggle('basit',!open);$('s3n').hidden=!open&&st.sys!=='3n';$('more').textContent=open?'Ayrıntıyı gizle':'Ayrıntılı hesapla';$('more').setAttribute('aria-expanded',open);
  const D=st.met[0]==='D',on={motor:st.load==='motor',kw:st.load==='kw',a:st.load==='a',ac:st.sys!=='dc',D,fixed:st.prot!=='adj','3n':st.sys==='3n',ik:st.sc==='ik',i2t:st.sc==='i2t'};
  document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!e.dataset.if.split(' ').some(k=>on[k]));
  $('Tl').textContent=D?'Toprak sıcaklığı (°C)':'Ortam sıcaklığı (°C)';$('Pl').textContent=st.load==='motor'?'Motor mil gücü (kW)':'Güç (kW)';
  fillIn();sync();
  const p={...st},bad=[];for(const k in RNG){const v=num(st[k]),e=$(k),vis=!e.closest('[hidden]'),ok=v>=RNG[k][0]&&v<=RNG[k][1];p[k]=ok?v:num(DEF[k]);e.setAttribute('aria-invalid',vis&&!ok);if(vis&&!ok)bad.push(`${e.closest('label').textContent.trim()}: ${nf(RNG[k][0],3)} ile ${nf(RNG[k][1])} arası olmalı`)}
  p.grp=Math.round(p.grp);p.In=+st.In;p.par=+st.par;p.lim=+st.lim;
- const o=bad.length?{err:bad[0]}:calc(p);last=null;persist();
+ const o=bad.length?{err:bad[0]}:calc(p);last=null;
  const fail=m=>{$('cable').textContent='Hesaplanamadı';$('why').textContent=m;$('why').className='bad';$('fig').innerHTML=$('bars').innerHTML=$('rows').innerHTML='';$('tips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';$('mini').textContent=m;$('cab').innerHTML='';$('asm').textContent=$('warn').textContent=''};
  if(o.err)return fail(o.err);
  let r=o.rows.find(x=>x.S===st.fix);if(!r)st.fix=null;const man=!!r;r??=o.rows.find(x=>x.S===o.S);
@@ -266,34 +334,88 @@ function render(){
  if(st.ins==='x')tp.push('XLPE damar 90 °C\'ye çıkar. Klemens ve şalterin bu sıcaklığa uygun olduğunu kontrol et; değilse 70 °C ile hesapla.');
  $('tips').innerHTML=tp.map(x=>`<li>${x}</li>`).join('');
  $('mini').innerHTML=`<span>${cab} mm²</span><span class="${ok?'':'bad'}">${ok?'%'+nf(r.du,2):'Yetersiz'}</span>`;
- $('asm').textContent=`Kabul edilen: ${st.mat==='cu'?'bakır':'alüminyum'} ${st.ins==='p'?'PVC':'XLPE'} çok damarlı kablo, boru veya kapalı kanal içinde tek başına, ortam ${st.T} °C${o.dc?'':`, cos φ ${st.cos}`}, düşüm en çok %${nf(p.lim)}. Koşulun farklıysa ayrıntılı hesapla.`;
- $('warn').textContent=r.dst>10?`Direkt kalkışta düşüm yaklaşık %${nf(r.dst,0)}; motor zor kalkabilir. Ayrıntılı hesaptan kesiti büyüt veya yol vermeyi değiştir.`:'';
+ $('asm').textContent=open?'Sonuç aşağıdaki ayrıntı değerlerine göre. Gizleyince varsayılan değerlerle hesaplanır, buradaki değerler silinmez.':`Kabul edilen: ${st.mat==='cu'?'bakır':'alüminyum'} ${st.ins==='p'?'PVC':'XLPE'} çok damarlı kablo, boru veya kapalı kanal içinde tek başına, ortam ${st.T} °C${o.dc?'':`, cos φ ${st.cos}`}, düşüm en çok %${nf(p.lim)}. Koşulun farklıysa ayrıntılı hesapla.`;
+ $('warn').textContent=!open&&r.dst>10?`Direkt kalkışta düşüm yaklaşık %${nf(r.dst,0)}; motor zor kalkabilir. Ayrıntılı hesaptan kesiti büyüt veya yol vermeyi değiştir.`:'';
  last={cab:cab+' mm²',Ib:nf(o.Ib),prot,L:st.L,du:nf(r.du,2),iz:nf(r.iz),met:MET.find(m=>m[0]===st.met)[1],ins:(st.mat==='cu'?'Cu ':'Al ')+(st.ins==='p'?'PVC':'XLPE'),ok};
 }
 function items(){$('items').innerHTML=list.length?list.map((x,i)=>`<div class="it"><b>${esc(x.name)}</b><div class="c"><b>${esc(x.r.cab)}</b><p>${esc(x.r.Ib)} A, ${esc(x.r.prot)}, ${esc(x.r.L)} m, %${esc(x.r.du)}${x.r.ok?'':', yetersiz'}</p></div><div class="a"><button class="btn" type="button" data-o="${i}">Aç</button><button class="btn" type="button" data-d="${i}">Sil</button></div></div>`).join(''):'<p>Henüz devre yok. Hesabı yapıp ad ver ve listeye ekle.</p>';$('copy').hidden=!list.length}
 const say=(m,u)=>{$('msg').textContent=m;if(u){const b=document.createElement('button');b.className='btn';b.type='button';b.textContent='Geri al';b.style.marginLeft='12px';b.onclick=()=>{list.splice(undo.i,0,undo.x);items();persist();say('Geri alındı.')};$('msg').append(b)}};
 $('f').onsubmit=e=>e.preventDefault();
-const motor=()=>{const P=num(st.P);if(!(P>0))return;const m=MOT.reduce((a,b)=>Math.abs(Math.log(b[0]/P))<Math.abs(Math.log(a[0]/P))?b:a);st.eta=nf(m[1]);st.cos=nf(m[2],2)};
 document.addEventListener('input',e=>{const k=e.target.id;if(!IDS.includes(k))return;const was=st.met;st[k]=e.target.value;if(k==='name'){persist();return}
- kept=null;if(simple())reset();if(k==='P'&&st.load==='motor')motor();if(k==='met'&&(was[0]==='D')!==(st.met[0]==='D'))st.T=st.met[0]==='D'?'20':'40';render()});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('.seg');
+ if(!BASIC.includes(k))st.touched=1;if(k==='P'&&st.load==='motor')typ(st);if(k==='met'&&(was[0]==='D')!==(st.met[0]==='D'))st.T=st.met[0]==='D'?'20':'40';render()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const g=b.closest('.seg[data-k]');
  if(g){const k=g.dataset.k;if(st[k]===b.dataset.v)return;st[k]=b.dataset.v;if(k==='sys'){st.U={'3':'400','3n':'400','1':'230',dc:'24'}[st.sys];if(st.sys==='dc'&&st.load==='motor')st.start='dol'}
-  if(k==='load'){if(st.load==='motor'){motor();st.prot='adj';st.lim='3'}else{st.prot='mcb';st.cos='0,9'}}kept=null;if(simple())reset();render()}
+  if(k==='load'){if(st.load==='motor'){typ(st);st.prot='adj';st.lim='3'}else{st.prot='mcb';st.cos='0,9'}}if(!st.touched)st=basic();render()}
  else if(b.dataset.s){st.fix=+b.dataset.s;render();$('rows').querySelector(`[data-s="${st.fix}"]`)?.focus({preventScroll:true})}
- else if(b.id==='more')location.hash='ayrintili';
- else if(b.id==='less'){if(history.state?.kk)history.back();else location.hash=''}
+ else if(b.id==='more'){open=!open;if(open&&!st.touched)st=basic();render()}
+ else if(b.id==='less'){st=basic();render()}
  else if(b.id==='auto'){st.fix=null;render()}
  else if(b.id==='save'){if(!last)return say('Önce girişleri düzelt.');list.push({name:st.name.trim()||'Devre '+(list.length+1),st:{...st},r:last});st.name='';$('name').value='';items();persist();say('Listeye eklendi.')}
- else if(b.dataset.o){st={...DEF,...list[b.dataset.o].st};render();scrollTo({top:0})}
+ else if(b.dataset.o){st={...DEF,...list[b.dataset.o].st,touched:1};render();scrollTo({top:0})}
  else if(b.dataset.d){undo={i:+b.dataset.d,x:list.splice(b.dataset.d,1)[0]};items();persist();say('Silindi.',1)}
  else if(b.id==='copy'){const c=s=>/^[=+@-]/.test(s)?"'"+s:s,tx=[['Devre','Kablo','İletken','Ib (A)','Koruma','Iz (A)','Uzunluk (m)','Düşüm (%)','Döşeme','Durum'],...list.map(x=>[c(x.name.replace(/[\t\n]/g,' ')),x.r.cab,x.r.ins,x.r.Ib,x.r.prot,x.r.iz,x.r.L,x.r.du,x.r.met,x.r.ok?'Uygun':'Yetersiz'])].map(a=>a.join('\t')).join('\n');
   const f=()=>{$('tsv').hidden=false;$('tsv').value=tx;$('tsv').select();say('Kopyalama engellendi. Aşağıdaki metni elle kopyala.')};try{navigator.clipboard.writeText(tx).then(()=>say('Kopyalandı. Excel\'de bir hücreye yapıştır.'),f)}catch{f()}}
 });
-const boot=d=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');st={...DEF,...s.st};list=Array.isArray(s.list)?s.list:[]}catch{}if(d?.st){st={...DEF,...d.st};if(d.list)list=d.list}$('name').value=st.name;if(simple())reset();render();items()};
-// Geri tuşu ayrıntıdan basit ekrana döner. Değer değişmeden yeniden girilirse ayrıntı ayarları korunur.
-addEventListener('hashchange',()=>{if(simple()){kept={...st};reset()}else{history.replaceState({kk:1},'');if(kept)st=kept}render();scrollTo(0,0)});
-document.addEventListener('focusin',e=>{if(e.target.matches('#f input'))e.target.select()});
-boot();// Yükleme: tarayıcı bu olayı yalnız uygulama yüklü değilken gönderir. iPhone'da olay yoktur, yol tarif edilir.
+const boot=d=>{try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');st={...DEF,...s.st};list=Array.isArray(s.list)?s.list:[]}catch{}if(d?.st){st={...DEF,...d.st};if(d.list)list=d.list}$('name').value=st.name;render();items()};
+// --- Rezistans ekranı
+const RD={conn:'y',by:'p',V:'18',U:'400',w:'a1',d:'',T:'1000',c:'ssr',p:'k',m:'',n:'1',b:''},RK='rezistans-v1',RI=['V','U','w','d','T','c','p','m','n','b'];
+const RS={conn:[['1','Tek (2 uç)'],['y','3 faz yıldız'],['d','3 faz üçgen']],by:[['p','Güç (kW)'],['a','Akım (A)'],['r','Direnç (Ω)']]};
+let rs={...RD},rl=null;try{rs={...RD,...JSON.parse(localStorage.getItem(RK)||'{}')}}catch{}
+$('r_w').innerHTML=Object.entries(WIRE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+document.querySelectorAll('.seg[data-r]').forEach(s=>s.innerHTML=RS[s.dataset.r].map(([v,l])=>`<button type="button" data-rv="${v}">${l}</button>`).join(''));
+function coil(o){const T=13,w=Math.max(3,Math.min(7.5,80/o.ratio)),H=46,sp=Math.min(13,Math.max(w*1.6,w*Math.min(o.pitch/o.d,5)*.62)),x0=-sp*(T-1)/2,c=o.Te>1050?'#ffb35c':o.Te>800?'#ff8a3d':'#e0602e';let b='',f='';
+ for(let i=0;i<T;i++){const x=x0+i*sp;f+=`<path d="M${x} ${-H}Q${x+sp*.55+5} 0 ${x} ${H}"/>`;if(i<T-1)b+=`<path d="M${x} ${H}Q${x+sp/2-5} 0 ${x+sp} ${-H}"/>`}
+ const e=x0+(T-1)*sp;$('coil').innerHTML=`<g fill="none" stroke-linecap="round" stroke-width="${w}"><g stroke="#7d3a1e">${b}</g><g stroke="${c}">${f}<path d="M${x0} ${-H}H-104M${e} ${H}H104"/></g></g>`}
+function rpaint(){try{localStorage.setItem(RK,JSON.stringify(rs))}catch{}
+ RI.forEach(k=>{const e=$('r_'+k);if(e!==document.activeElement)e.value=rs[k]});
+ document.querySelectorAll('.seg[data-r] button').forEach(b=>b.setAttribute('aria-pressed',rs[b.parentNode.dataset.r]===b.dataset.rv));
+ const three=rs.conn!=='1';$('rVl').textContent=rs.by==='p'?(three?'Toplam güç (kW)':'Güç (kW)'):rs.by==='a'?(three?'Hat akımı (A)':'Akım (A)'):three?'Bir fazın soğuk direnci (Ω)':'Soğuk direnç (Ω)';$('rUl').textContent=three?'Fazlar arası gerilim (V)':'Gerilim (V)';
+ const R={V:[.001,5000],U:[1,1000],d:[.1,12],T:[0,1400],m:[1,500],n:[1,100],b:[5,50000]},q={...rs};let bad='';
+ for(const k in R){const e=$('r_'+k),blank='dmb'.includes(k)&&!String(rs[k]).trim(),v=num(rs[k]),ok=blank||v>=R[k][0]&&v<=R[k][1];q[k]=blank?0:v;e.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=`${e.closest('label').textContent.trim()}: ${nf(R[k][0],3)} ile ${nf(R[k][1])} arası olmalı`}
+ q.n=Math.round(q.n);$('rcab').disabled=$('rcopy').disabled=!!bad;
+ if(bad){rl=null;$('rbig').textContent='Hesaplanamadı';$('rwhy').textContent=bad;$('rwhy').className='bad';$('rfig').innerHTML=$('rdl').innerHTML=$('rrows').innerHTML=$('coil').innerHTML='';$('rtips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';return}
+ const o=calcR(q),fl=[],warn=[];
+ if(o.hot)fl.push(`bu tel ${nf(q.T,0)} °C için uygun değil, en çok ${o.Tm-100} °C fırında kullan`);
+ else{if(!o.ok)fl.push(`yüzey yükü ${nf(o.w)} W/cm², sınır ${nf(o.lim)}${o.rec?`. En az ${nf(o.rec.d)} mm tel kullan`:'. Gücü böl veya şerit rezistans kullan'}`);if(o.Te>o.Tm)fl.push(`tel yaklaşık ${nf(o.Te,0)} °C olur, sınırı ${o.Tm} °C`)}
+ const x3=o.k>1?'3 × ':'',ohm=v=>nf(v,v<10?2:1)+' Ω',mm=v=>nf(v,v<100?1:0)+' mm',L=v=>nf(v,v<100?1:0);
+ $('rbig').innerHTML=`${x3}${L(o.L)} <small>m</small>`;$('rwhy').className=fl.length?'bad':'';
+ $('rwhy').textContent=fl.length?`Uygun değil: ${fl.join('; ')}.`:`${nf(o.d)} mm tel, toplam ${nf(o.kg,o.kg<1?3:2)} kg.${rs.d?'':' Çapı uygulama seçti.'}`;
+ $('rfig').innerHTML=[['Güç',nf(o.Pt/1000,2)+' kW'],[o.k>1?'Hat akımı':'Akım',nf(o.I)+' A'],[o.k>1?'Bir faz, soğuk':'Soğuk direnç',ohm(o.R)],['Yüzey yükü',nf(o.w)+' W/cm²']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+ coil(o);
+ $('rh').textContent=q.n>1||o.k>1?`Sarım ölçüleri, ${o.k*q.n} parçanın her biri`:'Sarım ölçüleri';
+ const dl=[['Mil çapı',mm(o.mil)],['Sarım dış çapı',mm(o.D)],['Sarım sayısı',nf(o.n,o.n<20?1:0)],['Sıkı sarılmış boy',mm(o.close)],['Gerilmiş boy',mm(o.len)],['Sarım adımı',mm(o.pitch)],['Parça başı tel',nf(o.L/q.n,2)+' m'],['Tel sıcaklığı','~'+nf(o.Te,0)+' °C'],['Toplam ağırlık',nf(o.kg,o.kg<1?3:2)+' kg']];
+ $('rdl').innerHTML=dl.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+ const lo=o.tube?10:5,hi=o.tube?14:8,tp=[];
+ if(o.ratio<lo)warn.push(`Sarım dış çapı telin ${nf(o.ratio)} katı; dar. ${o.tube?'Boru üstünde 12-14':'Kanalda 5-6'} kat olmalı, mili büyüt.`);
+ if(o.ratio>hi)warn.push(`Sarım dış çapı telin ${nf(o.ratio)} katı; geniş, sıcakta sarkar. ${o.tube?'Boru üstünde 12-14':'Kanalda 5-6'} kat olmalı, mili küçült.`);
+ if(o.pitch<o.d*o.min*.999)warn.push(`Bu boya sığmıyor: sarım adımı ${mm(o.pitch)}, en az ${mm(o.d*o.min)} olmalı. Boyu en az ${mm(o.n*o.d*o.min)} yap veya sıra sayısını artır.`);
+ if(o.pitch>o.d*6)warn.push('Sarımlar çok açık; boyu kısalt veya sıra sayısını azalt.');
+ tp.push(`Uç ve fire için %10 fazla al: ${L(o.m*1.1)} m, ${nf(o.kg*1.1,2)} kg.`);
+ tp.push(o.k<2?`Bağlamadan önce soğuk direnci ölç: ${ohm(o.R)}, en çok %5 sapma.`:`Bağlı haldeyken iki faz ucu arasında soğuk ${ohm(rs.conn==='y'?2*o.R:o.R*2/3)} ölçmelisin. Fazlar birbirinden farklıysa bağlantı hatalı veya boylar eşit değil.`);
+ tp.push('Fırın duvarından geçen uçları çift kat bur veya kalın çubuk kaynat; uç soğuk kalır, klemens yanmaz.');
+ if(rs.w[0]!=='n')tp.push('Kanthal (CrAl) ilk ısınmadan sonra gevrekleşir. Soğukken bükme, düzeltmeyi kor halde yap.');
+ tp.push(`Gerilim %5 yükselirse güç yaklaşık %10 artar. Yüzey yükü sınırı bu sıcaklıkta ${nf(o.lim)} W/cm²${rs.c==='kont'?', kontaktör için %20 düşürüldü':''}.`);
+ $('rtips').innerHTML=warn.map(x=>`<li class="no" style="color:var(--or);font-weight:600">${x}</li>`).concat(tp.map(x=>`<li>${x}</li>`)).join('');
+ const near=o.rows.findIndex(x=>x.d>=o.d),i0=Math.max(0,Math.min(o.rows.length-9,near-4));
+ $('rrows').innerHTML=o.rows.slice(i0,i0+9).map(x=>`<tr class="${x.d===o.d?'sel':''}"><td><button type="button" data-rd="${x.d}" aria-label="${nf(x.d)} mm teli seç">${nf(x.d)}</button></td><td>${L(x.m)}</td><td>${nf(x.kg,x.kg<1?3:2)}</td><td class="${x.ok?'':'no'}">${nf(x.w)}</td></tr>`).join('');
+ rl={U:rs.U,I:o.I,tx:`Rezistans: ${nf(o.Pt/1000,2)} kW, ${rs.U} V, ${RS.conn.find(c=>c[0]===rs.conn)[1]}\nTel: ${WIRE[rs.w][0]}, ${nf(o.d)} mm, ${x3}${L(o.L)} m, ${nf(o.kg,3)} kg\nSoğuk direnç: ${o.k>1?'faz başına ':''}${ohm(o.R)}, hat akımı ${nf(o.I)} A, yüzey yükü ${nf(o.w)} W/cm²\n${o.k*q.n} parça, her biri:\n`+dl.slice(0,7).map(a=>a.join(': ')).join('\n')+(fl.length||warn.length?'\nDİKKAT: '+[...fl,...warn].join(' '):'')};
+}
+$('rf').onsubmit=e=>e.preventDefault();
+$('rf').addEventListener('input',e=>{const k=e.target.id.slice(2);if(RI.includes(k)){rs[k]=e.target.value;$('rmsg').textContent='';rpaint()}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rv){const k=b.parentNode.dataset.r,v=b.dataset.rv;if(rs[k]===v)return;const o=rl;
+  if(k==='conn'&&(v==='1')!==(rs.conn==='1'))rs.U=v==='1'?'230':'400';rs[k]=v;
+  if(k==='by'&&o){const q={};RI.forEach(x=>q[x]=num(rs[x])||0);const z=calcR({...q,...{conn:rs.conn,w:rs.w,c:rs.c,p:rs.p,by:last_by,n:Math.round(q.n)}});rs.V=nf(v==='p'?z.Pt/1000:v==='a'?z.I:z.R,3).replace(/\./g,'')}
+  last_by=rs.by;rpaint()}
+ else if(b.dataset.rd){rs.d=nf(+b.dataset.rd);rpaint();$('rrows').querySelector(`[data-rd="${b.dataset.rd}"]`)?.focus({preventScroll:true})}
+ else if(b.id==='rcab'&&rl){st={...st,sys:rs.conn==='1'?'1':'3',load:'a',I:nf(rl.I).replace(/\./g,''),U:rl.U,prot:'mcb',cos:'1'};if(!st.touched)st=basic();location.hash='kablo'}
+ else if(b.id==='rcopy'&&rl){const no=()=>$('rmsg').textContent='Kopyalama engellendi.';try{navigator.clipboard.writeText(rl.tx).then(()=>$('rmsg').textContent='Kopyalandı.',no)}catch{no()}}
+});
+let last_by=rs.by;
+const view=()=>{const z=location.hash==='#rezistans';document.body.classList.toggle('rez',z);$('tr').toggleAttribute('aria-current',z);$('tk').toggleAttribute('aria-current',!z);if(z)rpaint();else render();scrollTo(0,0)};
+addEventListener('hashchange',view);
+document.addEventListener('focusin',e=>{if(e.target.matches('form input'))e.target.select()});
+boot();view();// Yükleme: tarayıcı bu olayı yalnız uygulama yüklü değilken gönderir. iPhone'da olay yoktur, yol tarif edilir.
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 let ask=null;const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const ios=/iphone|ipad/i.test(navigator.userAgent)||(/mac/i.test(navigator.platform)&&navigator.maxTouchPoints>1);

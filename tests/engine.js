@@ -12,4 +12,9 @@ s('dc',{sys:'dc',load:'a',I:5,U:24,L:15,T:30,grp:1,prot:'mcb'});s('400A',{load:'
 console.log('bad',bad,[16,25,35,50,70,95,120,150,185,240,300].map(PE).join());
 const o=calc(b),r=o.rows.find(x=>x.S===o.S);
 if(bad||o.S!==10||Math.abs(o.Ib-39.7)>.05||Math.abs(r.iz-42.8)>.05||Math.abs(r.du-2.04)>.01){console.error('TEST BAŞARISIZ');process.exit(1)}
+const {calcR}=new Function(h.split('/*REZ*/')[1].split('/*ENDR*/')[0]+';return{calcR}')();
+const z=calcR({conn:'1',by:'p',V:3,U:230,w:'a1',d:1.5,T:1000,c:'ssr',p:'k',m:9,n:1,b:0}),yk=(a,b,t)=>Math.abs(a-b)<=t;
+const y=calcR({conn:'y',by:'p',V:18,U:400,w:'a1',d:2.5,T:1000,c:'ssr',p:'k',m:0,n:1,b:0}),t3=calcR({conn:'d',by:'a',V:y.I,U:400,w:'a1',d:2.5,T:1000,c:'ssr',p:'k',m:0,n:1,b:0}),dr=calcR({conn:'d',by:'r',V:t3.R,U:400,w:'a1',d:2.5,T:1000,c:'ssr',p:'k',m:0,n:1,b:0});
+// 230²/3000/1,04 = 16,95 Ω; ×1,767/1,45 = 20,66 m; ağırlık 0,259 kg; 3,08 W/cm²; 20660/(π·10,5) = 626 sarım
+if(!yk(z.R,16.95,.03)||!yk(z.L,20.66,.05)||!yk(z.kg,.259,.002)||!yk(z.w,3.08,.02)||!yk(z.N,626,2)||!yk(t3.Pt,18000,1)||!yk(t3.R,3*y.R,.05)||!yk(dr.Pt,18000,20)){console.error('REZİSTANS TESTİ BAŞARISIZ',z,t3.Pt,dr.Pt);process.exit(1)}
 console.log('TEST TAMAM');
