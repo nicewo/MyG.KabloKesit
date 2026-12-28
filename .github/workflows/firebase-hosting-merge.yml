@@ -1,0 +1,25 @@
+# main'e her push'ta testleri çalıştırır; geçerse https://kablokesit.web.app adresine yayınlar.
+# FIREBASE_SERVICE_ACCOUNT_MYGULTEKIN_1CE3F gizli anahtarını `firebase init hosting:github` oluşturur.
+name: Firebase Hosting yayını
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Hesap testleri
+        run: node tests/engine.js
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MYGULTEKIN_1CE3F }}
+          channelId: live
+          projectId: mygultekin-1ce3f

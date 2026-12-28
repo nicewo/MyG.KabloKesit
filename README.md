@@ -10,7 +10,7 @@ Kablo kesiti, sigorta, PE, gerilim düşümü ve rezistans teli hesabı. Tek bir
 - Rezistans (`#rezistans`): güç, akım veya dirençten tel boyu, ağırlığı ve sarım ölçüleri.
 - Dokunmatik cihazda sayı alanları telefon klavyesini açmaz, uygulamanın kendi sayı tuşlarını kullanır.
 - Test: `node tests/engine.js`
-- Yayın: `firebase deploy --only hosting`
+- Yayın: `main`'e her push'ta testler geçerse otomatik (GitHub Actions). Elle: `firebase deploy --only hosting`
 - Yazı tipi veya simge değişirse `web/sw.js` içindeki sürümü artır. `index.html` değişikliği kendiliğinden güncellenir.
 
 ## Kaynaklar ve sınırlar
