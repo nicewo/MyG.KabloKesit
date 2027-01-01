@@ -39,8 +39,17 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .figw{position:relative;z-index:1;margin-top:calc(-3 * var(--s4))}
 .figw::before{content:"";position:absolute;z-index:-1;inset:calc(3 * var(--s4)) calc(50% - 50vw) calc(-1 * var(--s2));background:var(--hero)}
 .hero{padding-bottom:calc(3 * var(--s4) + var(--s2));background:radial-gradient(ellipse 65% 85% at 80% 60%,color-mix(in srgb,var(--isik) 30%,transparent),transparent 70%),var(--hero)}
-/* cam kart; brightness(.55): arkada beyaz olsa bile yazı kontrastı 4,5:1 üstünde kalır */
-.cam{color-scheme:dark;--mut:#c0c8d1;color:#eef1f4;background:rgb(21 24 28 / .68);-webkit-backdrop-filter:blur(20px) saturate(1.4) brightness(.55);backdrop-filter:blur(20px) saturate(1.4) brightness(.55);border:1px solid color-mix(in srgb,var(--isik) 35%,rgb(255 255 255 / .18));border-radius:var(--s2);padding:var(--s2)}
+/* telefon: çizim yazı bloğunun altında başlar, perde yazının arkasını tam kapatır */
+@media(max-width:860px){
+.hero{min-height:0}.hg{position:relative;margin-top:var(--s2)}.hg.vk{padding-bottom:40px}.hg.vr{padding-bottom:96px}
+.hero::before{background:linear-gradient(180deg,var(--hero) calc(100% - 152px),transparent calc(100% - 112px))}
+.rez .hero::before{background:linear-gradient(180deg,var(--hero) calc(100% - 208px),transparent calc(100% - 192px))}
+#cab{top:calc(100% - 40px);right:calc(-18.75vw - var(--s2));width:75vw;height:auto}
+#coil{inset:auto 0 0;height:96px}
+}
+@media(min-width:600px) and (max-width:860px){#cab{right:calc(-18.75vw - var(--s4))}}
+/* cam kart; arkada açık gri (#9098a1) olsa bile 12px etiket kontrastı yaklaşık 6:1 */
+.cam{color-scheme:dark;--mut:#c0c8d1;color:#eef1f4;background:rgb(21 24 28 / .5);-webkit-backdrop-filter:blur(20px) saturate(1.4) brightness(.7);backdrop-filter:blur(20px) saturate(1.4) brightness(.7);border:1px solid color-mix(in srgb,var(--isik) 35%,rgb(255 255 255 / .18));border-radius:var(--s2);padding:var(--s2)}
 .cam:has(.bad:not(:empty)),.cam:has([aria-invalid=true]){border-color:var(--err)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.cam{background:#20252b}}
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.cam{background:#20252b;-webkit-backdrop-filter:none;backdrop-filter:none}}

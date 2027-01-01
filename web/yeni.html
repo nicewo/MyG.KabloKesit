@@ -76,7 +76,7 @@
 <h2>Sahada dikkat</h2><ul id="tips"></ul>
 <div class="hd"><h2>Kesit karşılaştırma</h2><button class="btn" id="auto" type="button">Otomatik seç</button></div>
 <table><thead><tr><th>Kesit</th><th>Iz (A)</th><th>Düşüm (%)</th><th>Kayıp (W)</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="note">Mevcut kabloyu kontrol etmek için kesitine dokun. Turuncu değer sınırı geçiyor.</p>
+<p class="note">Mevcut kabloyu kontrol etmek için kesitine dokun. Kırmızı değer sınırı geçiyor.</p>
 </div></main>
 
 <main class="w vr"><form id="rf" autocomplete="off">
@@ -104,7 +104,7 @@
 <h2>Sahada dikkat</h2><ul id="rtips"></ul>
 <h2>Tel çapı karşılaştırma</h2>
 <table><thead><tr><th>Çap (mm)</th><th>Tel (m)</th><th>Tel (kg)</th><th>W/cm²</th></tr></thead><tbody id="rrows"></tbody></table>
-<p class="note">Çapa dokununca o tel seçilir. Turuncu yüzey yükü sınırı geçiyor. Metre ve kg toplamdır.</p>
+<p class="note">Çapa dokununca o tel seçilir. Kırmızı yüzey yükü sınırı geçiyor. Metre ve kg toplamdır.</p>
 <p class="note">Fırın dışında, açık havada çalışacaksa ortam sıcaklığını yaz. Tel verileri Kanthal malzeme tablolarından. Yüzey yükü sınırı 1000 °C'de 3,5 W/cm² alınır, tel sınırına yaklaştıkça düşürülür. Tel sıcaklığı ışıma hesabıyla tahmindir. Mil ölçüsünde yaylanma payı yoktur; kısa bir deneme sar.</p>
 </div></main>
 <section class="list vk" data-adv><div class="w"><h2>Kablo listesi</h2>
@@ -276,7 +276,7 @@ function paint(){
  $('rows').innerHTML=o.rows.map(x=>`<tr class="${x.S===S?'sel':''}"><td><button type="button" data-s="${x.S}" aria-label="${nf(x.S)} mm² kesiti kontrol et">${nf(x.S)}</button></td><td class="${x.okI?'':'no'}">${nf(x.iz)}</td><td class="${x.okU?'':'no'}">${nf(x.du,2)}</td><td>${nf(x.W,0)}</td></tr>`).join('');
  $('auto').hidden=!man;
  const tp=[];
- const Lm=(p.lim-p.up)/(r.du-p.up)*p.L;if(Lm>0)tp.push(`Bu kesitle %${nf(p.lim,2)} düşüm sınırına${nf(Math.floor(Lm),0)} m'de ulaşılır.`);
+ const Lm=(p.lim-p.up)/(r.du-p.up)*p.L;if(Lm>0)tp.push(`Bu kesitle %${nf(p.lim,2)} düşüm sınırına ${nf(Math.floor(Lm),0)} m'de ulaşılır.`);
  tp.push(`Düzeltme katsayısı ${nf(o.kk,2)}: sıcaklık ${nf(o.kt,2)}, ${o.g} devre ${nf(o.kg,2)}${o.D?`, toprak ${nf(o.ks,2)}`:''}${o.kh<1?', harmonik 0,86':''}.`);
  if(!o.dc)tp.push(`Faz ${nf(S)} mm² için koruma iletkeni ${nf(PE(S))} mm²${o.n>1?' (her paralel hatta)':''}.`);
  if(o.n>1)tp.push(`${o.n} paralel hat aynı kesit, aynı boy ve aynı güzergâhta olmalı.`);
