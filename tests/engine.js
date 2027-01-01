@@ -1,4 +1,4 @@
-const h=require('fs').readFileSync(__dirname+'/../web/index.html','utf8');
+const h=require('fs').readFileSync(__dirname+'/../web/'+(process.argv[2]||'index.html'),'utf8');
 const e=h.split('/*ENGINE*/')[1].split('/*END*/')[0];
 const {calc,heat,A,SZ,GR,PE}=new Function(e+';return{calc,heat,A,SZ,GR,PE}')();
 let bad=0;for(const m in A)for(const c in A[m])for(const k in A[m][c]){const a=A[m][c][k],L=m=='F'?10:c=='cu'?16:11;if(a.length!=L||a.some((v,i)=>i&&v<=a[i-1])){bad++;console.log('TAB',m,c,k,a.length)}
