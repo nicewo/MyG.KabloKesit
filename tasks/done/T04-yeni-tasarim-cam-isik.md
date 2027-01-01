@@ -25,3 +25,23 @@ Amaç: Kablo ekranındaki panel cam kartlara dönsün, kartlar iletkenin rengind
 
 ## Verify
 `node tests/engine.js yeni.html`
+
+
+## Result (2027-01-01 15:12, sonnet)
+Local build: 
+
+**Kontrast:** En kötü durum olarak kartın arkasını saf beyaz varsayıp hesapladım. Kart zemini yaklaşık `rgb(59 61 64)` çıkıyor:
+| Yazı | Oran |
+|---|---|
+| Değer `#eef1f4` | 9,6:1 |
+| Etiket `#c0c8d1` | 6,4:1 |
+| Hata `#ff8a80` | 4,8:1 |
+Opak yedek zeminde (`#20252b`) oranlar daha yüksek.
+**Kararlar:**
+- `backdrop-filter` zincirine `brightness(.55)` ekledim. Görevde yoktu, ama onsuz hata yazısı parlak çizim üstünde 4,5:1'in altında kalıyordu (alüminyumda yaklaşık 2,9:1).
+- Kartlar hero'ya 96px biniyor. Hero'nun altında kalan kartlar açık temada okunsun diye arkalarına koyu bant koydum.
+- Turuncu yalnız aktif sekme çizgisinde ve `.pri` düğmelerinde kaldı. "Neden bu kesit" çubuk vurgusunu maviye çevirdim.
+STATUS: SUCCESS
+Files changed: web/tema.css, web/yeni.html
+Build/Test: `node tests/engine.js yeni.html` → TEST TAMAM
+Remaining: Görsel görünüm (bindirme, bulanıklık, ışık rengi, mobil) tarayıcıda doğrulanmadı. `web/sw.js` önbellek sürümünü değiştirmedim; yüklü PWA eski `tema.css`'i gösterirse sürümü artırmak gerekebilir.

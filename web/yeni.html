@@ -22,13 +22,13 @@
 <div class="fig vr" id="rfig"></div>
 </div></header>
 
-<div class="w vk"><div class="fig" id="fig">
-<div><span>Yük akımı Ib</span><b id="vIb"></b></div>
-<div><span id="lPr">Koruma</span><b id="vPr"></b></div>
-<div><span>Kablo taşır Iz</span><b id="vIz"></b><span id="vFill"></span></div>
-<div><span>Gerilim düşümü</span><b id="vDu"></b><span id="vUl"></span><label>Sınır<select id="qlim" aria-label="Gerilim düşümü sınırı"><option value="1.5">%1,5</option><option value="3">%3</option><option value="5">%5</option><option value="8">%8</option><option value="x">Başka...</option></select></label><label id="qlc" hidden>Sınır (%)<input id="qlv" inputmode="decimal" autocomplete="off"></label></div>
-<div><span>Damar ısısı, açık havada</span><b id="vTh"></b><span id="vTr"></span><span id="vTh2"></span></div>
-<div><span>Damar direnci, 20 °C</span><b id="vR"></b><span id="vR2"></span></div>
+<div class="w vk figw"><div class="fig" id="fig">
+<div class="cam"><span>Yük akımı Ib</span><b id="vIb"></b></div>
+<div class="cam"><span id="lPr">Koruma</span><b id="vPr"></b></div>
+<div class="cam"><span>Kablo taşır Iz</span><b id="vIz"></b><span id="vFill"></span></div>
+<div class="cam"><span>Gerilim düşümü</span><b id="vDu"></b><span id="vUl"></span><label>Sınır<select id="qlim" aria-label="Gerilim düşümü sınırı"><option value="1.5">%1,5</option><option value="3">%3</option><option value="5">%5</option><option value="8">%8</option><option value="x">Başka...</option></select></label><label id="qlc" hidden>Sınır (%)<input id="qlv" inputmode="decimal" autocomplete="off"></label></div>
+<div class="cam"><span>Damar ısısı, açık havada</span><b id="vTh"></b><span id="vTr"></span><span id="vTh2"></span></div>
+<div class="cam"><span>Damar direnci, 20 °C</span><b id="vR"></b><span id="vR2"></span></div>
 </div></div>
 
 <main class="w vk"><form id="f" autocomplete="off">
@@ -244,7 +244,7 @@ function sync(){limOpt($('lim'));limOpt($('qlim'));$('qlim').value=st.lim;$('qlc
 function fillIn(){const l=st.prot==='gg'?GG:STD;if(st.In!=='0'&&!l.includes(+st.In))st.In='0';$('In').innerHTML='<option value="0">Otomatik</option>'+l.map(v=>`<option value="${v}">${v} A</option>`).join('');$('In').value=st.In}
 function render(){persist();const real=st;if(!open)st=basic();try{paint()}finally{st=real}}
 function paint(){
- document.body.classList.toggle('basit',!open);$('s3n').hidden=!open&&st.sys!=='3n';$('more').textContent=open?'Ayrıntıyı gizle':'Ayrıntılı hesapla';$('more').setAttribute('aria-expanded',open);
+ document.body.dataset.isik=st.mat;document.body.classList.toggle('basit',!open);$('s3n').hidden=!open&&st.sys!=='3n';$('more').textContent=open?'Ayrıntıyı gizle':'Ayrıntılı hesapla';$('more').setAttribute('aria-expanded',open);
  const D=st.met[0]==='D',on={motor:st.load==='motor',kw:st.load==='kw',a:st.load==='a',ac:st.sys!=='dc',D,fixed:st.prot!=='adj','3n':st.sys==='3n',ik:st.sc==='ik',i2t:st.sc==='i2t'};
  document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!e.dataset.if.split(' ').some(k=>on[k]));
  $('Tl').textContent=D?'Toprak sıcaklığı (°C)':'Ortam sıcaklığı (°C)';$('Pl').textContent=st.load==='motor'?'Motor mil gücü (kW)':'Güç (kW)';
