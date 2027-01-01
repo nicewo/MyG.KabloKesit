@@ -256,7 +256,7 @@ function paint(){
  if(o.err)return fail(o.err);
  let r=o.rows.find(x=>x.S===st.fix);if(!r)st.fix=null;const man=!!r;r??=o.rows.find(x=>x.S===o.S);
  const none=!r;r??=o.rows.at(-1);const S=r.S,ok=r.okI&&r.okU&&r.okK&&!(o.In&&o.In<o.Id-1e-9),cab=desc(st.sys,S,o.n,st.met);
- $('cable').innerHTML=`${cab} <small>mm²</small>`;$('cable').classList.toggle('uzun',$('cable').textContent.length>14);draw(st.sys,S,st.met);
+ $('cable').innerHTML=`${cab} <small>mm²</small>`;$('cable').classList.toggle('uzun',$('cable').textContent.length>10);draw(st.sys,S,st.met);
  const cr=[['Akım',o.sI],['Gerilim düşümü',o.sU]];if(o.Ssc)cr.push(['Kısa devre',o.sK]);
  const mx=Math.max(...cr.map(c=>c[1]??1e9)),win=cr.find(c=>(c[1]??1e9)===mx),fl=[];
  if(o.In&&o.In<o.Id-1e-9)fl.push(`${o.In} A sigorta, ${nf(o.Id)} A yükü taşımaz`);if(!r.okI)fl.push(`taşıma akımı ${nf(r.iz)} A, gereken ${nf(o.need)} A`);if(!r.okU)fl.push(`düşüm %${nf(r.du,2)}, sınır %${nf(p.lim,2)}`);if(!r.okK)fl.push(`kısa devre için en az ${nf(o.Ssc)} mm² gerekir`);

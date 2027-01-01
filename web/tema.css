@@ -44,10 +44,12 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .hero{min-height:0}.hg{position:relative;margin-top:var(--s2)}.hg.vk{padding-bottom:40px}.hg.vr{padding-bottom:96px}
 .hero::before{background:linear-gradient(180deg,var(--hero) calc(100% - 152px),transparent calc(100% - 112px))}
 .rez .hero::before{background:linear-gradient(180deg,var(--hero) calc(100% - 208px),transparent calc(100% - 192px))}
-#cab{top:calc(100% - 40px);right:calc(-18.75vw - var(--s2));width:75vw;height:auto}
+.hg.vk{min-height:calc(46vw + var(--s1));padding-bottom:0}.hg.vk>div{width:44vw}
+body:not(.rez) .hero::before{background:linear-gradient(90deg,var(--hero) 40%,transparent 64%)}
+#cab{top:-40px;right:calc(-14vw - var(--s2));width:64vw;height:auto}
 #coil{inset:auto 0 0;height:96px}
 }
-@media(min-width:600px) and (max-width:860px){#cab{right:calc(-18.75vw - var(--s4))}}
+@media(min-width:600px) and (max-width:860px){#cab{right:calc(-14vw - var(--s4))}}
 /* cam kart; arkada açık gri (#9098a1) olsa bile 12px etiket kontrastı yaklaşık 6:1 */
 .cam{color-scheme:dark;--mut:#c0c8d1;color:#eef1f4;background:rgb(21 24 28 / .5);-webkit-backdrop-filter:blur(20px) saturate(1.4) brightness(.7);backdrop-filter:blur(20px) saturate(1.4) brightness(.7);border:1px solid color-mix(in srgb,var(--isik) 35%,rgb(255 255 255 / .18));border-radius:var(--s2);padding:var(--s2)}
 .cam:has(.bad:not(:empty)),.cam:has([aria-invalid=true]){border-color:var(--err)}
