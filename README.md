@@ -9,7 +9,7 @@ Kablo kesiti, sigorta, PE, gerilim düşümü ve rezistans teli hesabı. Tek bir
 - Damar sıcaklığı (açık havada ve seçili döşemede; IEC 60287 yük oranı yaklaşımı, dış kılıf daha serindir) ve 20 °C damar direnci (IEC 60228 sınıf 2) tahmini olarak gösterilir.
 - Rezistans (`#rezistans`): güç, akım veya dirençten tel boyu, ağırlığı ve sarım ölçüleri.
 - Dokunmatik cihazda sayı alanları telefon klavyesini açmaz, uygulamanın kendi sayı tuşlarını kullanır.
-- `web/yeni.html` yeni tasarım denemesidir, yayındaki ekran `index.html`.
+- Görünüm `web/tema.css` içindedir; değişirse `web/sw.js` sürümünü artır.
 - Test: `node tests/engine.js`
 - Yayın: `main`'e her push'ta testler geçerse otomatik (GitHub Actions). Elle: `firebase deploy --only hosting`
 - Yazı tipi veya simge değişirse `web/sw.js` içindeki sürümü artır. `index.html` değişikliği kendiliğinden güncellenir.

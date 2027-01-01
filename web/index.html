@@ -7,79 +7,29 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#23272e">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#15181c);--ink:light-dark(#171a1f,#eef1f4);--mut:light-dark(#555d68,#a5aeb9);--line:light-dark(#cfd4da,#3a414a);--field:light-dark(#f3f4f6,#20252b);--blue:light-dark(#0a5fe0,#5a9dff);--or:light-dark(#b84a00,#ff9147);--hero:#23272e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Barlow Semi Condensed",Barlow,"Segoe UI",sans-serif;line-height:1.05;margin:0}
-h2{font-size:25px;margin-bottom:14px}p{margin:0}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
-button,input,select{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+<meta name="theme-color" content="#15181c">
+<link rel="stylesheet" href="tema.css"></head><body>
 
-<style>
-.hero{background:var(--hero);color:#fff;padding-block:8px 26px}
-.hero h1{font-size:20px;font-weight:600;color:#c9d0d8}
-.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}nav{display:flex;gap:22px}nav a{display:flex;align-items:center;min-height:44px;color:#c0c8d1;text-decoration:none;font:600 20px/1 "Barlow Semi Condensed",Barlow,sans-serif;border-bottom:3px solid transparent}nav a[aria-current]{color:#fff;border-color:#5a9dff}
-.rez .vk,body:not(.rez) .vr{display:none!important}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}#inst{min-height:44px;margin-block:-11px;padding:0;border:0;background:none;color:#c9d0d8;font-size:15px;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}#ios{margin-top:8px;font-size:15px;color:#e3e7ec}
-.hg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px 32px;align-items:center}
-.big{font-size:clamp(38px,8.5vw,82px);font-weight:700;margin-top:10px}
-.big small{font-size:.4em;font-weight:600;color:#c9d0d8}
-#why,#rwhy{margin-top:10px;font-size:17px;max-width:46ch;color:#e3e7ec}
-.bad{color:#ffab6b!important}
-#cab,#coil{width:100%;height:auto;max-height:350px;display:block}
-.fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;margin-top:20px;padding-top:16px;border-top:1px solid #4b535e}
-.fig div span{display:block;font-size:14px;color:#c0c8d1}
-.fig div b{font:600 25px/1.15 "Barlow Semi Condensed",Barlow,sans-serif}
-@media(max-width:700px){.hg{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}.big{font-size:clamp(30px,9.4vw,60px)}.fig{grid-template-columns:repeat(2,minmax(0,1fr))}#why,#rwhy{font-size:16px}}
-#fig{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
-@media(max-width:700px){#fig{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#fig label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:4px;font-size:14px;color:#c0c8d1}
-#fig label select,#fig label input{display:block;width:auto;max-width:100%;height:44px;margin:0;padding:0 8px;font-size:17px;color:#fff;background:#2f363f;border:1px solid #6b7683;border-radius:6px}
-#fig label input{width:80px}#fig input[aria-invalid=true]{border:2px solid #ff9147}
-</style>
 <header class="hero"><div class="w">
 <h1 class="sr">Kablo kesiti ve rezistans hesabı</h1>
 <div class="top"><nav aria-label="Hesap seçimi"><a href="#kablo" id="tk">Kablo kesiti</a><a href="#rezistans" id="tr">Rezistans</a></nav><button id="inst" type="button" hidden>Yükle</button></div>
 <p id="ios" hidden>Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
-<div class="hg vk"><div aria-live="polite"><div class="big" id="cable"></div><p id="why"></p></div>
-<svg id="cab" viewBox="-110 -110 220 220" role="img" aria-label="Kablonun damar düzeni"></svg></div>
-<div class="fig vk" id="fig">
-<div><span>Yük akımı Ib</span><b id="vIb"></b></div>
-<div><span id="lPr">Koruma</span><b id="vPr"></b></div>
-<div><span>Kablo taşır Iz</span><b id="vIz"></b><span id="vFill"></span></div>
-<div><span>Gerilim düşümü</span><b id="vDu"></b><span id="vUl"></span><label>Sınır<select id="qlim" aria-label="Gerilim düşümü sınırı"><option value="1.5">%1,5</option><option value="3">%3</option><option value="5">%5</option><option value="8">%8</option><option value="x">Başka...</option></select></label><label id="qlc" hidden>Sınır (%)<input id="qlv" inputmode="decimal" autocomplete="off"></label></div>
-<div><span>Damar ısısı, açık havada</span><b id="vTh"></b><span id="vTr"></span><span id="vTh2"></span></div>
-<div><span>Damar direnci, 20 °C</span><b id="vR"></b><span id="vR2"></span></div>
-</div>
-<div class="hg vr"><div aria-live="polite"><div class="big" id="rbig"></div><p id="rwhy"></p></div>
-<svg id="coil" viewBox="-110 -80 220 160" role="img" aria-label="Rezistans sarımının yandan görünüşü"></svg></div>
-<div class="fig vr" id="rfig"></div>
+<div class="hg vk"><div aria-live="polite"><span class="lbl">Gereken kablo</span><div class="big" id="cable"></div><p id="why"></p></div>
+<svg class="cizim" id="cab" viewBox="-110 -110 220 220" role="img" aria-label="Kablonun damar düzeni"></svg></div>
+<div class="hg vr"><div aria-live="polite"><span class="lbl">Gereken tel</span><div class="big" id="rbig"></div><p id="rwhy"></p></div>
+<svg class="cizim" id="coil" viewBox="-110 -110 220 220" role="img" aria-label="Rezistans bağlantısı"></svg></div>
 </div></header>
+<div class="w vr figw"><div class="fig" id="rfig"></div></div>
 
-<style>
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px;padding-block:32px 40px}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
-fieldset{border:0;margin:0 0 26px;padding:0}legend{font:700 21px/1.1 "Barlow Semi Condensed",Barlow,sans-serif;padding:0;margin-bottom:12px}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.full{grid-column:1/-1}
-label{display:block;font-size:15px;color:var(--mut)}
-label input,label select{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;font-size:17px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px}
-input[aria-invalid=true]{border:2px solid var(--or)}
-.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}
-.seg button{flex:1 1 auto;min-height:46px;padding:4px 6px;border:0;border-left:1px solid var(--line);background:var(--field);font-size:15px;font-weight:500}
-.seg button:first-child{border-left:0}.seg button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#0c1420);font-weight:600}
-.seg button:focus-visible{outline-offset:-4px}
-.note{font-size:14px;color:var(--mut);margin-top:8px}
-details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px;display:flex;align-items:center;font-weight:600;font-size:17px;cursor:pointer;color:var(--blue)}
-[hidden]{display:none!important}
-.btn{min-height:46px;padding:0 18px;border-radius:6px;border:1px solid var(--line);background:var(--field);font-weight:600}
-.pri{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#0c1420)}
-</style>
+<div class="w vk figw"><div class="fig" id="fig">
+<div class="cam"><span>Yük akımı Ib</span><b id="vIb"></b></div>
+<div class="cam"><span id="lPr">Koruma</span><b id="vPr"></b></div>
+<div class="cam"><span>Kablo taşır Iz</span><b id="vIz"></b><span id="vFill"></span></div>
+<div class="cam"><span>Gerilim düşümü</span><b id="vDu"></b><span id="vUl"></span><label>Sınır<select id="qlim" aria-label="Gerilim düşümü sınırı"><option value="1.5">%1,5</option><option value="3">%3</option><option value="5">%5</option><option value="8">%8</option><option value="x">Başka...</option></select></label><label id="qlc" hidden>Sınır (%)<input id="qlv" inputmode="decimal" autocomplete="off"></label></div>
+<div class="cam"><span>Damar ısısı, açık havada</span><b id="vTh"></b><span id="vTr"></span><span id="vTh2"></span></div>
+<div class="cam"><span>Damar direnci, 20 °C</span><b id="vR"></b><span id="vR2"></span></div>
+</div></div>
+
 <main class="w vk"><form id="f" autocomplete="off">
 <fieldset><legend id="lg">Yük ve metraj</legend>
 <div class="seg" data-k="sys" role="group" aria-label="Şebeke"></div>
@@ -120,47 +70,14 @@ details{border-top:1px solid var(--line);padding-top:4px}summary{min-height:46px
 </div><p class="note">Açma süresi 0,1 s'nin altındaysa katalogdaki I²t değerini kullan. Ik ile hesap, akım sınırlayan şalterlerde kesiti gereksiz büyütür.</p></details>
 </form>
 
-<style>
-#rcopy,#rcab,#more{width:100%;min-height:52px;font-size:18px}#simple .note{font-size:15px}#warn{color:var(--or);font-weight:500}#less{margin:0 0 26px}
-.basit [data-adv]{display:none!important}#simple{margin-bottom:26px}body:not(.basit) #more{background:var(--field);color:var(--ink);border-color:var(--line)}
-.basit #cab,#coil{max-height:200px}.basit .g label:nth-child(4){grid-column:1/-1}
-.basit main.vk{grid-template-columns:minmax(0,1fr);padding-block:24px 48px}
-.why{display:grid;gap:12px;margin-bottom:30px}.why div{display:grid;grid-template-columns:118px minmax(0,1fr) 84px;gap:10px;align-items:center}
-.why i{display:block;height:18px;background:var(--line);border-radius:2px}.why .on i{background:var(--or)}.why .on{font-weight:600}.why b{text-align:right;font-weight:inherit}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th{font-size:14px;font-weight:500;color:var(--mut);text-align:right;padding:6px 8px}td{text-align:right;padding:0 8px;height:44px;border-top:1px solid var(--line)}
-th:first-child,td:first-child{text-align:left;padding-left:0}
-#rows tr.sel td{background:var(--blue);color:light-dark(#fff,#0c1420);font-weight:600}
-#rows button{border:0;background:none;width:100%;min-height:44px;text-align:left;padding:0 8px;font-weight:600}
-td.no{color:var(--or);font-weight:600}.sel td.no{color:inherit;text-decoration:underline}
-#tips{margin:0 0 30px;padding-left:20px}#tips li{margin-bottom:8px}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.hd h2{margin:0}
-</style>
 <div data-adv>
 <h2>Kesiti ne belirledi?</h2><div class="why" id="bars"></div>
 <h2>Sahada dikkat</h2><ul id="tips"></ul>
 <div class="hd"><h2>Kesit karşılaştırma</h2><button class="btn" id="auto" type="button">Otomatik seç</button></div>
 <table><thead><tr><th>Kesit</th><th>Iz (A)</th><th>Düşüm (%)</th><th>Kayıp (W)</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="note">Mevcut kabloyu kontrol etmek için kesitine dokun. Turuncu değer sınırı geçiyor.</p>
+<p class="note">Mevcut kabloyu kontrol etmek için kesitine dokun. Kırmızı değer sınırı geçiyor.</p>
 </div></main>
 
-<style>
-.list{background:var(--field);padding-block:32px 40px;padding-bottom:110px}
-.add{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.add input{flex:1 1 190px;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
-.list .btn:not(.pri){background:var(--bg)}
-.it{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;gap:4px 16px;align-items:center;border-top:1px solid var(--line);padding-block:10px}.it b{font-size:18px;overflow-wrap:anywhere}.it p{font-size:15px;color:var(--mut)}
-.it .a{display:flex;gap:8px}@media(max-width:600px){.it{grid-template-columns:minmax(0,1fr) auto}.it .c{grid-column:1}.it .a{grid-column:2;grid-row:1/3;flex-direction:column}}
-#msg{min-height:24px;margin-top:10px;font-weight:500}
-#tsv{width:100%;height:120px;font:14px monospace}
-.bar{position:fixed;inset:auto 0 0;background:var(--hero);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:18px}
-@media(min-width:861px){.bar{display:none}.hero{position:relative}}
-</style>
-<style>
-#rcopy,#rcab{margin-bottom:12px}
-.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;margin:0 0 30px}.dl dt{font-size:14px;color:var(--mut)}.dl dd{margin:0;font:600 22px/1.2 "Barlow Semi Condensed",Barlow,sans-serif}
-@media(max-width:480px){.dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-#rrows tr.sel td{background:var(--blue);color:light-dark(#fff,#0c1420);font-weight:600}#rrows button{border:0;background:none;width:100%;min-height:44px;text-align:left;padding:0 8px;font-weight:600}
-#rtips{margin:0 0 30px;padding-left:20px}#rtips li{margin-bottom:8px}.unit{padding-bottom:24px}
-</style>
 <main class="w vr"><form id="rf" autocomplete="off">
 <fieldset><legend>İstenen değer</legend>
 <div class="seg" data-r="conn" role="group" aria-label="Bağlantı"></div>
@@ -186,7 +103,7 @@ td.no{color:var(--or);font-weight:600}.sel td.no{color:inherit;text-decoration:u
 <h2>Sahada dikkat</h2><ul id="rtips"></ul>
 <h2>Tel çapı karşılaştırma</h2>
 <table><thead><tr><th>Çap (mm)</th><th>Tel (m)</th><th>Tel (kg)</th><th>W/cm²</th></tr></thead><tbody id="rrows"></tbody></table>
-<p class="note">Çapa dokununca o tel seçilir. Turuncu yüzey yükü sınırı geçiyor. Metre ve kg toplamdır.</p>
+<p class="note">Çapa dokununca o tel seçilir. Kırmızı yüzey yükü sınırı geçiyor. Metre ve kg toplamdır.</p>
 <p class="note">Fırın dışında, açık havada çalışacaksa ortam sıcaklığını yaz. Tel verileri Kanthal malzeme tablolarından. Yüzey yükü sınırı 1000 °C'de 3,5 W/cm² alınır, tel sınırına yaklaştıkça düşürülür. Tel sıcaklığı ışıma hesabıyla tahmindir. Mil ölçüsünde yaylanma payı yoktur; kısa bir deneme sar.</p>
 </div></main>
 <section class="list vk" data-adv><div class="w"><h2>Kablo listesi</h2>
@@ -196,15 +113,6 @@ td.no{color:var(--or);font-weight:600}.sel td.no{color:inherit;text-decoration:u
 </div></section>
 <div class="bar vk" id="mini" data-adv></div>
 
-<style>
-#pad{position:fixed;inset:auto 0 0;z-index:20;background:var(--hero);color:#fff;padding:8px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));box-shadow:0 -6px 20px #0005;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-.ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:0 4px 8px}#padl{color:#c9d0d8;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#padr{flex:none;font:700 22px/1.1 "Barlow Semi Condensed",Barlow,sans-serif}#padr small{font-size:.7em}
-.pk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:520px;margin:auto}
-.pk button{height:46px;padding:0;border:0;border-radius:6px;background:#3b434e;color:#fff;font-size:22px;font-weight:600;touch-action:manipulation}.pk .f{background:#2f363f;font-size:16px}.pk button:active{background:#5a6675}.pk button:disabled{opacity:.35}
-.pk .ok{grid-column:span 2;background:#0a5fe0;font-size:18px}
-.padon .bar{display:none}.padon form input:focus,.padon #qlv:focus{outline:3px solid var(--blue);outline-offset:0}
-@media(max-height:480px){.pk{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none}.pk button{height:40px;order:var(--o)}.ph{padding-bottom:4px}}
-</style>
 <div id="pad" role="group" aria-label="Sayı tuşları" hidden><div class="ph"><span id="padl"></span><span id="padr"></span></div><div class="pk" id="padk"></div></div>
 
 <script>
@@ -335,7 +243,7 @@ function sync(){limOpt($('lim'));limOpt($('qlim'));$('qlim').value=st.lim;$('qlc
 function fillIn(){const l=st.prot==='gg'?GG:STD;if(st.In!=='0'&&!l.includes(+st.In))st.In='0';$('In').innerHTML='<option value="0">Otomatik</option>'+l.map(v=>`<option value="${v}">${v} A</option>`).join('');$('In').value=st.In}
 function render(){persist();const real=st;if(!open)st=basic();try{paint()}finally{st=real}}
 function paint(){
- document.body.classList.toggle('basit',!open);$('s3n').hidden=!open&&st.sys!=='3n';$('more').textContent=open?'Ayrıntıyı gizle':'Ayrıntılı hesapla';$('more').setAttribute('aria-expanded',open);
+ if(location.hash!=='#rezistans')document.body.dataset.isik=st.mat;document.body.classList.toggle('basit',!open);$('s3n').hidden=!open&&st.sys!=='3n';$('more').textContent=open?'Ayrıntıyı gizle':'Ayrıntılı hesapla';$('more').setAttribute('aria-expanded',open);
  const D=st.met[0]==='D',on={motor:st.load==='motor',kw:st.load==='kw',a:st.load==='a',ac:st.sys!=='dc',D,fixed:st.prot!=='adj','3n':st.sys==='3n',ik:st.sc==='ik',i2t:st.sc==='i2t'};
  document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!e.dataset.if.split(' ').some(k=>on[k]));
  $('Tl').textContent=D?'Toprak sıcaklığı (°C)':'Ortam sıcaklığı (°C)';$('Pl').textContent=st.load==='motor'?'Motor mil gücü (kW)':'Güç (kW)';
@@ -343,11 +251,11 @@ function paint(){
  const p={...st},bad=[];for(const k in RNG){const v=num(st[k]),e=$(k),vis=!e.closest('[hidden]'),ok=v>=RNG[k][0]&&v<=RNG[k][1];p[k]=ok?v:num(DEF[k]);e.setAttribute('aria-invalid',vis&&!ok);if(vis&&!ok)bad.push(`${e.closest('label').textContent.trim()}: ${nf(RNG[k][0],3)} ile ${nf(RNG[k][1])} arası olmalı`)}
  p.grp=Math.round(p.grp);p.In=+st.In;p.par=+st.par;p.lim=+st.lim;
  const o=bad.length?{err:bad[0]}:calc(p);last=null;
- const fail=m=>{$('cable').textContent='Hesaplanamadı';$('why').textContent=m;$('why').className='bad';'vIb vPr vIz vFill vDu vUl vTh vTr vTh2 vR vR2'.split(' ').forEach(i=>$(i).textContent='');$('bars').innerHTML=$('rows').innerHTML='';$('tips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';$('mini').textContent=m;$('cab').innerHTML='';$('asm').textContent=$('warn').textContent=''};
+ const fail=m=>{$('cable').textContent='Hesaplanamadı';$('cable').classList.remove('uzun');$('why').textContent=m;$('why').className='bad';'vIb vPr vIz vFill vDu vUl vTh vTr vTh2 vR vR2'.split(' ').forEach(i=>$(i).textContent='');$('bars').innerHTML=$('rows').innerHTML='';$('tips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';$('mini').textContent=m;$('cab').innerHTML='';$('asm').textContent=$('warn').textContent=''};
  if(o.err)return fail(o.err);
  let r=o.rows.find(x=>x.S===st.fix);if(!r)st.fix=null;const man=!!r;r??=o.rows.find(x=>x.S===o.S);
  const none=!r;r??=o.rows.at(-1);const S=r.S,ok=r.okI&&r.okU&&r.okK&&!(o.In&&o.In<o.Id-1e-9),cab=desc(st.sys,S,o.n,st.met);
- $('cable').innerHTML=`${cab} <small>mm²</small>`;draw(st.sys,S,st.met);
+ $('cable').innerHTML=`${cab} <small>mm²</small>`;$('cable').classList.toggle('uzun',$('cable').textContent.length>10);draw(st.sys,S,st.met);
  const cr=[['Akım',o.sI],['Gerilim düşümü',o.sU]];if(o.Ssc)cr.push(['Kısa devre',o.sK]);
  const mx=Math.max(...cr.map(c=>c[1]??1e9)),win=cr.find(c=>(c[1]??1e9)===mx),fl=[];
  if(o.In&&o.In<o.Id-1e-9)fl.push(`${o.In} A sigorta, ${nf(o.Id)} A yükü taşımaz`);if(!r.okI)fl.push(`taşıma akımı ${nf(r.iz)} A, gereken ${nf(o.need)} A`);if(!r.okU)fl.push(`düşüm %${nf(r.du,2)}, sınır %${nf(p.lim,2)}`);if(!r.okK)fl.push(`kısa devre için en az ${nf(o.Ssc)} mm² gerekir`);
@@ -367,7 +275,7 @@ function paint(){
  $('rows').innerHTML=o.rows.map(x=>`<tr class="${x.S===S?'sel':''}"><td><button type="button" data-s="${x.S}" aria-label="${nf(x.S)} mm² kesiti kontrol et">${nf(x.S)}</button></td><td class="${x.okI?'':'no'}">${nf(x.iz)}</td><td class="${x.okU?'':'no'}">${nf(x.du,2)}</td><td>${nf(x.W,0)}</td></tr>`).join('');
  $('auto').hidden=!man;
  const tp=[];
- const Lm=(p.lim-p.up)/(r.du-p.up)*p.L;if(Lm>0)tp.push(`Bu kesitle %${nf(p.lim,2)} düşüm sınırına${nf(Math.floor(Lm),0)} m'de ulaşılır.`);
+ const Lm=(p.lim-p.up)/(r.du-p.up)*p.L;if(Lm>0)tp.push(`Bu kesitle %${nf(p.lim,2)} düşüm sınırına ${nf(Math.floor(Lm),0)} m'de ulaşılır.`);
  tp.push(`Düzeltme katsayısı ${nf(o.kk,2)}: sıcaklık ${nf(o.kt,2)}, ${o.g} devre ${nf(o.kg,2)}${o.D?`, toprak ${nf(o.ks,2)}`:''}${o.kh<1?', harmonik 0,86':''}.`);
  if(!o.dc)tp.push(`Faz ${nf(S)} mm² için koruma iletkeni ${nf(PE(S))} mm²${o.n>1?' (her paralel hatta)':''}.`);
  if(o.n>1)tp.push(`${o.n} paralel hat aynı kesit, aynı boy ve aynı güzergâhta olmalı.`);
@@ -416,9 +324,21 @@ const RS={conn:[['1','Tek (2 uç)'],['y','3 faz yıldız'],['d','3 faz üçgen']
 let rs={...RD},rl=null;try{rs={...RD,...JSON.parse(localStorage.getItem(RK)||'{}')}}catch{}
 $('r_w').innerHTML=Object.entries(WIRE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 document.querySelectorAll('.seg[data-r]').forEach(s=>s.innerHTML=RS[s.dataset.r].map(([v,l])=>`<button type="button" data-rv="${v}">${l}</button>`).join(''));
-function coil(o){const T=13,w=Math.max(3,Math.min(7.5,80/o.ratio)),H=46,sp=Math.min(13,Math.max(w*1.6,w*Math.min(o.pitch/o.d,5)*.62)),x0=-sp*(T-1)/2,c=o.Te>1050?'#ffb35c':o.Te>800?'#ff8a3d':'#e0602e';let b='',f='';
- for(let i=0;i<T;i++){const x=x0+i*sp;f+=`<path d="M${x} ${-H}Q${x+sp*.55+5} 0 ${x} ${H}"/>`;if(i<T-1)b+=`<path d="M${x} ${H}Q${x+sp/2-5} 0 ${x+sp} ${-H}"/>`}
- const e=x0+(T-1)*sp;$('coil').innerHTML=`<g fill="none" stroke-linecap="round" stroke-width="${w}"><g stroke="#7d3a1e">${b}</g><g stroke="${c}">${f}<path d="M${x0} ${-H}H-104M${e} ${H}H104"/></g></g>`}
+// Tel sıcaklığına göre [ışık adı (tema.css), sarım rengi]
+const isi=o=>o.Te>1050?['sicak','#ffb35c']:o.Te>800?['kor','#ff8a3d']:['ilik','#e0602e'];
+// Rezistans bağlantı şeması: tek faz düz, yıldız ortak noktalı, üçgen kapalı. Her kolda en çok 3 sıra çizilir, gerçek sayı yazıyla verilir.
+function coil(o,q){const c=isi(o)[1],s=Math.min(q.n,3),y=q.conn,hv=q.U>300,C={L1:COL.L1[0],L2:COL.L2[0],L3:COL.L3[0],L:COL.L1[0],N:'#2f6fd0'};
+ const sar=(x1,y1,x2,y2,B,H,w)=>{const G=Math.hypot(x2-x1,y2-y1),gap=8,l=(B-gap*(s-1))/s,T=Math.max(3,Math.round(l/(w*1.9))),p=l/T;let b='',f='',u='',x=(G-B)/2;u+=`M0 0H${x}`;
+  for(let j=0;j<s;j++){for(let i=0;i<=T;i++){const X=x+i*p;f+=`M${X} ${-H}Q${X+p*.9} 0 ${X} ${H}`;if(i<T)b+=`M${X} ${H}L${X+p} ${-H}`}
+   u+=`M${x} 0V${-H}M${x+l} ${H}V0H${j<s-1?x+l+gap:G}`;x+=l+gap}
+  return`<g transform="translate(${x1} ${y1}) rotate(${Math.atan2(y2-y1,x2-x1)*180/Math.PI})" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${b}" stroke="#7d3a1e"/><path d="${u}${f}" stroke="${c}"/></g>`};
+ const uc=(x,Y,t)=>`<circle cx="${x}" cy="${Y}" r="13" fill="${C[t]}" stroke="#eef1f4" stroke-width="1.5"/><text x="${x}" y="${Y}" dy=".36em" text-anchor="middle" font-size="12" font-weight="600" fill="${t==='L3'?'#15181c':'#fff'}">${t}</text>`;
+ let h='',a='';
+ if(y==='y'){const P=[[0,-92],[-86.6,58],[86.6,58]];h=P.map(([x,Y])=>sar(0,8,x,Y,54,12,3)).join('')+`<circle cy="8" r="5" fill="#eef1f4"/>`+P.map(([x,Y],i)=>uc(x,Y,'L'+(i+1))).join('');a='Yıldız bağlantı: üç sarımın birer ucu ortak noktada'}
+ else if(y==='d'){const P=[[0,-88],[-88,64],[88,64]];h=P.map(([x,Y],i)=>sar(x,Y,...P[(i+1)%3],92,12,3)).join('')+P.map(([x,Y],i)=>uc(x,Y,'L'+(i+1))).join('');a='Üçgen bağlantı: her sarım iki faz arasında'}
+ else{h=sar(-92,-10,92,-10,120,34,5)+uc(-92,-10,hv?'L1':'L')+uc(92,-10,hv?'L2':'N');a='Tek faz: iki uçlu sarım'}
+ const not=[`${y==='1'?'Uçlarda':'Her sarım kolunda'} ${nf(o.Ue,0)} V`,...(q.n>1?[`${q.n} sıra seri`]:[])].join(', ');
+ $('coil').innerHTML=h+`<text y="100" text-anchor="middle" font-size="12" fill="#c0c8d1">${not}</text>`;$('coil').setAttribute('aria-label',`${a}. ${not}.`)}
 function rpaint(){try{localStorage.setItem(RK,JSON.stringify(rs))}catch{}
  RI.forEach(k=>{const e=$('r_'+k);if(e!==document.activeElement)e.value=rs[k]});
  document.querySelectorAll('.seg[data-r] button').forEach(b=>b.setAttribute('aria-pressed',rs[b.parentNode.dataset.r]===b.dataset.rv));
@@ -426,17 +346,17 @@ function rpaint(){try{localStorage.setItem(RK,JSON.stringify(rs))}catch{}
  const R={V:[.001,5000],U:[1,1000],d:[.1,12],T:[0,1400],m:[1,500],n:[1,100],b:[5,50000]},q={...rs};let bad='';
  for(const k in R){const e=$('r_'+k),blank='dmb'.includes(k)&&!String(rs[k]).trim(),v=num(rs[k]),ok=blank||v>=R[k][0]&&v<=R[k][1];q[k]=blank?0:v;e.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=`${e.closest('label').textContent.trim()}: ${nf(R[k][0],3)} ile ${nf(R[k][1])} arası olmalı`}
  q.n=Math.round(q.n);$('rcab').disabled=$('rcopy').disabled=!!bad;
- if(bad){rl=null;$('rbig').textContent='Hesaplanamadı';$('rwhy').textContent=bad;$('rwhy').className='bad';$('rfig').innerHTML=$('rdl').innerHTML=$('rrows').innerHTML=$('coil').innerHTML='';$('rtips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';return}
+ if(bad){rl=null;document.body.dataset.isik='notr';$('rh').textContent='Sarım ölçüleri';$('rbig').textContent='Hesaplanamadı';$('rbig').classList.remove('uzun');$('rwhy').textContent=bad;$('rwhy').className='bad';$('rfig').innerHTML=$('rdl').innerHTML=$('rrows').innerHTML=$('coil').innerHTML='';$('rtips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';return}
  const o=calcR(q),fl=[],warn=[];
  if(o.hot)fl.push(`bu tel ${nf(q.T,0)} °C için uygun değil, en çok ${o.Tm-100} °C fırında kullan`);
  else{if(!o.ok)fl.push(`yüzey yükü ${nf(o.w)} W/cm², sınır ${nf(o.lim)}${o.rec?`. En az ${nf(o.rec.d)} mm tel kullan`:'. Gücü böl veya şerit rezistans kullan'}`);if(o.Te>o.Tm)fl.push(`tel yaklaşık ${nf(o.Te,0)} °C olur, sınırı ${o.Tm} °C`)}
  const x3=o.k>1?'3 × ':'',ohm=v=>nf(v,v<10?2:1)+' Ω',mm=v=>nf(v,v<100?1:0)+' mm',L=v=>nf(v,v<100?1:0);
- $('rbig').innerHTML=`${x3}${L(o.L)} <small>m</small>`;$('rwhy').className=fl.length?'bad':'';
+ document.body.dataset.isik=isi(o)[0];$('rbig').innerHTML=`${o.k>1?"3×":""}${L(o.L)} <small>m</small>`;$('rbig').classList.toggle('uzun',$('rbig').textContent.length>10);$('rwhy').className=fl.length?'bad':'';
  $('rwhy').textContent=fl.length?`Uygun değil: ${fl.join('; ')}.`:`${nf(o.d)} mm tel, toplam ${nf(o.kg,o.kg<1?3:2)} kg.${rs.d?'':' Çapı uygulama seçti.'}`;
- $('rfig').innerHTML=[['Güç',nf(o.Pt/1000,2)+' kW'],[o.k>1?'Hat akımı':'Akım',nf(o.I)+' A'],[o.k>1?'Bir faz, soğuk':'Soğuk direnç',ohm(o.R)],['Yüzey yükü',nf(o.w)+' W/cm²']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
- coil(o);
+ $('rfig').innerHTML=[['Güç',nf(o.Pt/1000,2)+' kW'],[o.k>1?'Hat akımı':'Akım',nf(o.I)+' A'],[o.k>1?'Bir faz, soğuk':'Soğuk direnç',ohm(o.R)],['Yüzey yükü',nf(o.w)+' W/cm²']].map(([a,b])=>`<div class="cam"><span>${a}</span><b>${b}</b></div>`).join('');
+ coil(o,q);
  $('rh').textContent=q.n>1||o.k>1?`Sarım ölçüleri, ${o.k*q.n} parçanın her biri`:'Sarım ölçüleri';
- const dl=[['Mil çapı',mm(o.mil)],['Sarım dış çapı',mm(o.D)],['Sarım sayısı',nf(o.n,o.n<20?1:0)],['Sıkı sarılmış boy',mm(o.close)],['Gerilmiş boy',mm(o.len)],['Sarım adımı',mm(o.pitch)],['Parça başı tel',nf(o.L/q.n,2)+' m'],['Tel sıcaklığı','~'+nf(o.Te,0)+' °C'],['Toplam ağırlık',nf(o.kg,o.kg<1?3:2)+' kg']];
+ const dl=[['Mil çapı',mm(o.mil)],['Sarım dış çapı',mm(o.D)],['Sarım sayısı',nf(o.n,o.n<20?1:0)],['Sıkı sarılmış boy',mm(o.close)],['Gerilmiş boy',mm(o.len)],['Sarım adımı',mm(o.pitch)],['Parça başı tel',nf(o.L/q.n,2)+' m'],['Tel sıcaklığı','~'+nf(o.Te,0)+' °C'],...(o.k>1?[['L1-L2 arası, soğuk',ohm(o.R*(q.conn==='y'?2:2/3))]]:[]),['Toplam ağırlık',nf(o.kg,o.kg<1?3:2)+' kg']];
  $('rdl').innerHTML=dl.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
  const lo=o.tube?10:5,hi=o.tube?14:8,tp=[];
  if(o.ratio<lo)warn.push(`Sarım dış çapı telin ${nf(o.ratio)} katı; dar. ${o.tube?'Boru üstünde 12-14':'Kanalda 5-6'} kat olmalı, mili büyüt.`);
