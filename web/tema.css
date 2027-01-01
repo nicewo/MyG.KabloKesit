@@ -24,7 +24,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--hero) 92%,transparent),transparent)}
 .cizim{position:absolute;z-index:-2;pointer-events:none}
 #cab{top:-10%;right:-30%;height:120%;width:auto;aspect-ratio:1}
-#coil{inset:0;width:100%;height:100%;overflow:visible}
+#coil{top:0;right:0;height:336px;aspect-ratio:1}
 .hg .lbl{display:block;font-size:var(--t4);color:#c0c8d1}
 #cable,#rbig{overflow-wrap:anywhere}#cable.uzun,#rbig.uzun{font-size:var(--t2)}
 @media(min-width:861px){.hero{min-height:480px}#cab{right:calc(-1 * var(--s4))}}
@@ -41,13 +41,13 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .hero{padding-bottom:calc(3 * var(--s4) + var(--s2));background:radial-gradient(ellipse 65% 85% at 80% 60%,color-mix(in srgb,var(--isik) 30%,transparent),transparent 70%),var(--hero)}
 /* telefon: çizim yazı bloğunun altında başlar, perde yazının arkasını tam kapatır */
 @media(max-width:860px){
-.hero{min-height:0}.hg{position:relative;margin-top:var(--s2)}.hg.vk{padding-bottom:40px}.hg.vr{padding-bottom:96px}
+.hero{min-height:0}.hg{position:relative;margin-top:var(--s2)}.hg.vk{padding-bottom:40px}.hg.vr{min-height:calc(50vw + var(--s2));padding-bottom:0}.hg.vr>div{width:43vw}
 .hero::before{background:linear-gradient(180deg,var(--hero) calc(100% - 152px),transparent calc(100% - 112px))}
-.rez .hero::before{background:linear-gradient(180deg,var(--hero) calc(100% - 208px),transparent calc(100% - 192px))}
+.rez .hero::before{background:none}
 .hg.vk{min-height:calc(46vw + var(--s1));padding-bottom:0}.hg.vk>div{width:44vw}
 body:not(.rez) .hero::before{background:linear-gradient(90deg,var(--hero) 40%,transparent 64%)}
 #cab{top:-40px;right:calc(-14vw - var(--s2));width:64vw;height:auto}
-#coil{inset:auto 0 0;height:96px}
+#coil{top:0;right:calc(-1 * var(--s1));width:50vw;height:auto}
 }
 @media(min-width:600px) and (max-width:860px){#cab{right:calc(-14vw - var(--s4))}}
 /* cam kart; arkada açık gri (#9098a1) olsa bile 12px etiket kontrastı yaklaşık 6:1 */
