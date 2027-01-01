@@ -16,11 +16,11 @@
 <div class="top"><nav aria-label="Hesap seçimi"><a href="#kablo" id="tk">Kablo kesiti</a><a href="#rezistans" id="tr">Rezistans</a></nav><button id="inst" type="button" hidden>Yükle</button></div>
 <p id="ios" hidden>Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
 <div class="hg vk"><div aria-live="polite"><span class="lbl">Gereken kablo</span><div class="big" id="cable"></div><p id="why"></p></div>
-<svg id="cab" viewBox="-110 -110 220 220" role="img" aria-label="Kablonun damar düzeni"></svg></div>
-<div class="hg vr"><div aria-live="polite"><div class="big" id="rbig"></div><p id="rwhy"></p></div>
-<svg id="coil" viewBox="-110 -80 220 160" role="img" aria-label="Rezistans sarımının yandan görünüşü"></svg></div>
-<div class="fig vr" id="rfig"></div>
+<svg class="cizim" id="cab" viewBox="-110 -110 220 220" role="img" aria-label="Kablonun damar düzeni"></svg></div>
+<div class="hg vr"><div aria-live="polite"><span class="lbl">Gereken tel</span><div class="big" id="rbig"></div><p id="rwhy"></p></div>
+<svg class="cizim" id="coil" viewBox="-110 -80 220 160" preserveAspectRatio="xMaxYMid meet" role="img" aria-label="Rezistans sarımının yandan görünüşü"></svg></div>
 </div></header>
+<div class="w vr figw"><div class="fig" id="rfig"></div></div>
 
 <div class="w vk figw"><div class="fig" id="fig">
 <div class="cam"><span>Yük akımı Ib</span><b id="vIb"></b></div>
@@ -244,7 +244,7 @@ function sync(){limOpt($('lim'));limOpt($('qlim'));$('qlim').value=st.lim;$('qlc
 function fillIn(){const l=st.prot==='gg'?GG:STD;if(st.In!=='0'&&!l.includes(+st.In))st.In='0';$('In').innerHTML='<option value="0">Otomatik</option>'+l.map(v=>`<option value="${v}">${v} A</option>`).join('');$('In').value=st.In}
 function render(){persist();const real=st;if(!open)st=basic();try{paint()}finally{st=real}}
 function paint(){
- document.body.dataset.isik=st.mat;document.body.classList.toggle('basit',!open);$('s3n').hidden=!open&&st.sys!=='3n';$('more').textContent=open?'Ayrıntıyı gizle':'Ayrıntılı hesapla';$('more').setAttribute('aria-expanded',open);
+ if(location.hash!=='#rezistans')document.body.dataset.isik=st.mat;document.body.classList.toggle('basit',!open);$('s3n').hidden=!open&&st.sys!=='3n';$('more').textContent=open?'Ayrıntıyı gizle':'Ayrıntılı hesapla';$('more').setAttribute('aria-expanded',open);
  const D=st.met[0]==='D',on={motor:st.load==='motor',kw:st.load==='kw',a:st.load==='a',ac:st.sys!=='dc',D,fixed:st.prot!=='adj','3n':st.sys==='3n',ik:st.sc==='ik',i2t:st.sc==='i2t'};
  document.querySelectorAll('[data-if]').forEach(e=>e.hidden=!e.dataset.if.split(' ').some(k=>on[k]));
  $('Tl').textContent=D?'Toprak sıcaklığı (°C)':'Ortam sıcaklığı (°C)';$('Pl').textContent=st.load==='motor'?'Motor mil gücü (kW)':'Güç (kW)';
@@ -325,9 +325,11 @@ const RS={conn:[['1','Tek (2 uç)'],['y','3 faz yıldız'],['d','3 faz üçgen']
 let rs={...RD},rl=null;try{rs={...RD,...JSON.parse(localStorage.getItem(RK)||'{}')}}catch{}
 $('r_w').innerHTML=Object.entries(WIRE).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 document.querySelectorAll('.seg[data-r]').forEach(s=>s.innerHTML=RS[s.dataset.r].map(([v,l])=>`<button type="button" data-rv="${v}">${l}</button>`).join(''));
-function coil(o){const T=13,w=Math.max(3,Math.min(7.5,80/o.ratio)),H=46,sp=Math.min(13,Math.max(w*1.6,w*Math.min(o.pitch/o.d,5)*.62)),x0=-sp*(T-1)/2,c=o.Te>1050?'#ffb35c':o.Te>800?'#ff8a3d':'#e0602e';let b='',f='';
+// Tel sıcaklığına göre [ışık adı (tema.css), sarım rengi]
+const isi=o=>o.Te>1050?['sicak','#ffb35c']:o.Te>800?['kor','#ff8a3d']:['ilik','#e0602e'];
+function coil(o){const T=13,w=Math.max(3,Math.min(7.5,80/o.ratio)),H=46,sp=Math.min(13,Math.max(w*1.6,w*Math.min(o.pitch/o.d,5)*.62)),x0=-sp*(T-1)/2,c=isi(o)[1];let b='',f='';
  for(let i=0;i<T;i++){const x=x0+i*sp;f+=`<path d="M${x} ${-H}Q${x+sp*.55+5} 0 ${x} ${H}"/>`;if(i<T-1)b+=`<path d="M${x} ${H}Q${x+sp/2-5} 0 ${x+sp} ${-H}"/>`}
- const e=x0+(T-1)*sp;$('coil').innerHTML=`<g fill="none" stroke-linecap="round" stroke-width="${w}"><g stroke="#7d3a1e">${b}</g><g stroke="${c}">${f}<path d="M${x0} ${-H}H-104M${e} ${H}H104"/></g></g>`}
+ const e=x0+(T-1)*sp;$('coil').innerHTML=`<g fill="none" stroke-linecap="round" stroke-width="${w}"><g stroke="#7d3a1e">${b}</g><g stroke="${c}">${f}<path d="M${x0} ${-H}H-2000M${e} ${H}H2000"/></g></g>`}
 function rpaint(){try{localStorage.setItem(RK,JSON.stringify(rs))}catch{}
  RI.forEach(k=>{const e=$('r_'+k);if(e!==document.activeElement)e.value=rs[k]});
  document.querySelectorAll('.seg[data-r] button').forEach(b=>b.setAttribute('aria-pressed',rs[b.parentNode.dataset.r]===b.dataset.rv));
@@ -335,14 +337,14 @@ function rpaint(){try{localStorage.setItem(RK,JSON.stringify(rs))}catch{}
  const R={V:[.001,5000],U:[1,1000],d:[.1,12],T:[0,1400],m:[1,500],n:[1,100],b:[5,50000]},q={...rs};let bad='';
  for(const k in R){const e=$('r_'+k),blank='dmb'.includes(k)&&!String(rs[k]).trim(),v=num(rs[k]),ok=blank||v>=R[k][0]&&v<=R[k][1];q[k]=blank?0:v;e.setAttribute('aria-invalid',!ok);if(!ok&&!bad)bad=`${e.closest('label').textContent.trim()}: ${nf(R[k][0],3)} ile ${nf(R[k][1])} arası olmalı`}
  q.n=Math.round(q.n);$('rcab').disabled=$('rcopy').disabled=!!bad;
- if(bad){rl=null;$('rbig').textContent='Hesaplanamadı';$('rwhy').textContent=bad;$('rwhy').className='bad';$('rfig').innerHTML=$('rdl').innerHTML=$('rrows').innerHTML=$('coil').innerHTML='';$('rtips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';return}
+ if(bad){rl=null;document.body.dataset.isik='notr';$('rh').textContent='Sarım ölçüleri';$('rbig').textContent='Hesaplanamadı';$('rbig').classList.remove('uzun');$('rwhy').textContent=bad;$('rwhy').className='bad';$('rfig').innerHTML=$('rdl').innerHTML=$('rrows').innerHTML=$('coil').innerHTML='';$('rtips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';return}
  const o=calcR(q),fl=[],warn=[];
  if(o.hot)fl.push(`bu tel ${nf(q.T,0)} °C için uygun değil, en çok ${o.Tm-100} °C fırında kullan`);
  else{if(!o.ok)fl.push(`yüzey yükü ${nf(o.w)} W/cm², sınır ${nf(o.lim)}${o.rec?`. En az ${nf(o.rec.d)} mm tel kullan`:'. Gücü böl veya şerit rezistans kullan'}`);if(o.Te>o.Tm)fl.push(`tel yaklaşık ${nf(o.Te,0)} °C olur, sınırı ${o.Tm} °C`)}
  const x3=o.k>1?'3 × ':'',ohm=v=>nf(v,v<10?2:1)+' Ω',mm=v=>nf(v,v<100?1:0)+' mm',L=v=>nf(v,v<100?1:0);
- $('rbig').innerHTML=`${x3}${L(o.L)} <small>m</small>`;$('rwhy').className=fl.length?'bad':'';
+ document.body.dataset.isik=isi(o)[0];$('rbig').innerHTML=`${x3}${L(o.L)} <small>m</small>`;$('rbig').classList.toggle('uzun',$('rbig').textContent.length>14);$('rwhy').className=fl.length?'bad':'';
  $('rwhy').textContent=fl.length?`Uygun değil: ${fl.join('; ')}.`:`${nf(o.d)} mm tel, toplam ${nf(o.kg,o.kg<1?3:2)} kg.${rs.d?'':' Çapı uygulama seçti.'}`;
- $('rfig').innerHTML=[['Güç',nf(o.Pt/1000,2)+' kW'],[o.k>1?'Hat akımı':'Akım',nf(o.I)+' A'],[o.k>1?'Bir faz, soğuk':'Soğuk direnç',ohm(o.R)],['Yüzey yükü',nf(o.w)+' W/cm²']].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('');
+ $('rfig').innerHTML=[['Güç',nf(o.Pt/1000,2)+' kW'],[o.k>1?'Hat akımı':'Akım',nf(o.I)+' A'],[o.k>1?'Bir faz, soğuk':'Soğuk direnç',ohm(o.R)],['Yüzey yükü',nf(o.w)+' W/cm²']].map(([a,b])=>`<div class="cam"><span>${a}</span><b>${b}</b></div>`).join('');
  coil(o);
  $('rh').textContent=q.n>1||o.k>1?`Sarım ölçüleri, ${o.k*q.n} parçanın her biri`:'Sarım ölçüleri';
  const dl=[['Mil çapı',mm(o.mil)],['Sarım dış çapı',mm(o.D)],['Sarım sayısı',nf(o.n,o.n<20?1:0)],['Sıkı sarılmış boy',mm(o.close)],['Gerilmiş boy',mm(o.len)],['Sarım adımı',mm(o.pitch)],['Parça başı tel',nf(o.L/q.n,2)+' m'],['Tel sıcaklığı','~'+nf(o.Te,0)+' °C'],['Toplam ağırlık',nf(o.kg,o.kg<1?3:2)+' kg']];

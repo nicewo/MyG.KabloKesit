@@ -25,3 +25,17 @@ Amaç: Rezistans ekranı kablo ekranıyla aynı düzene geçsin.
 
 ## Verify
 `node tests/engine.js yeni.html`
+
+
+## Result (2027-01-01 15:13, sonnet)
+Local build: 
+
+Rezistans ekranı artık kablo ekranıyla aynı düzeni ve CSS kurallarını kullanıyor. Testler geçti; görünümü ve iki sekme arasındaki geçişi tarayıcıda denemedim.
+- **Yerleşim:** `#rfig`, kablo ekranındaki gibi hero'nun altına binen `.figw` bloğuna taşındı. Görev metnindeki "hero içinde" tarifinden farkı bu; yerleşim kurallarını kopyalamadan paylaşmanın en sade yolu buydu.
+- **Çizim:** Sarımın uç telleri ekranın kenarlarına kadar uzuyor, sarımın kendisi sağa yaslı.
+- **Hata durumu:** Eski değerler, uyarılar ve "parçanın her biri" başlığı temizleniyor, ışık nötr griye dönüyor.
+- **`#rdl` ve düğmeler:** İstenen stil zaten vardı, değiştirmedim.
+STATUS: SUCCESS
+Files changed: web/yeni.html, web/tema.css
+Build/Test: `node tests/engine.js yeni.html` → TEST TAMAM
+Remaining: Tarayıcıda görsel kontrol yapılmadı (360px yatay kaydırma, `#kablo`/`#rezistans` geçişi, metnin sarım üstünde okunabilirliği).
