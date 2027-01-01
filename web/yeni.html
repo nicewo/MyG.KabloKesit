@@ -15,20 +15,21 @@
 <h1 class="sr">Kablo kesiti ve rezistans hesabı</h1>
 <div class="top"><nav aria-label="Hesap seçimi"><a href="#kablo" id="tk">Kablo kesiti</a><a href="#rezistans" id="tr">Rezistans</a></nav><button id="inst" type="button" hidden>Yükle</button></div>
 <p id="ios" hidden>Safari'de Paylaş düğmesine, sonra "Ana Ekrana Ekle"ye dokun.</p>
-<div class="hg vk"><div aria-live="polite"><div class="big" id="cable"></div><p id="why"></p></div>
+<div class="hg vk"><div aria-live="polite"><span class="lbl">Gereken kablo</span><div class="big" id="cable"></div><p id="why"></p></div>
 <svg id="cab" viewBox="-110 -110 220 220" role="img" aria-label="Kablonun damar düzeni"></svg></div>
-<div class="fig vk" id="fig">
+<div class="hg vr"><div aria-live="polite"><div class="big" id="rbig"></div><p id="rwhy"></p></div>
+<svg id="coil" viewBox="-110 -80 220 160" role="img" aria-label="Rezistans sarımının yandan görünüşü"></svg></div>
+<div class="fig vr" id="rfig"></div>
+</div></header>
+
+<div class="w vk"><div class="fig" id="fig">
 <div><span>Yük akımı Ib</span><b id="vIb"></b></div>
 <div><span id="lPr">Koruma</span><b id="vPr"></b></div>
 <div><span>Kablo taşır Iz</span><b id="vIz"></b><span id="vFill"></span></div>
 <div><span>Gerilim düşümü</span><b id="vDu"></b><span id="vUl"></span><label>Sınır<select id="qlim" aria-label="Gerilim düşümü sınırı"><option value="1.5">%1,5</option><option value="3">%3</option><option value="5">%5</option><option value="8">%8</option><option value="x">Başka...</option></select></label><label id="qlc" hidden>Sınır (%)<input id="qlv" inputmode="decimal" autocomplete="off"></label></div>
 <div><span>Damar ısısı, açık havada</span><b id="vTh"></b><span id="vTr"></span><span id="vTh2"></span></div>
 <div><span>Damar direnci, 20 °C</span><b id="vR"></b><span id="vR2"></span></div>
-</div>
-<div class="hg vr"><div aria-live="polite"><div class="big" id="rbig"></div><p id="rwhy"></p></div>
-<svg id="coil" viewBox="-110 -80 220 160" role="img" aria-label="Rezistans sarımının yandan görünüşü"></svg></div>
-<div class="fig vr" id="rfig"></div>
-</div></header>
+</div></div>
 
 <main class="w vk"><form id="f" autocomplete="off">
 <fieldset><legend id="lg">Yük ve metraj</legend>
@@ -251,11 +252,11 @@ function paint(){
  const p={...st},bad=[];for(const k in RNG){const v=num(st[k]),e=$(k),vis=!e.closest('[hidden]'),ok=v>=RNG[k][0]&&v<=RNG[k][1];p[k]=ok?v:num(DEF[k]);e.setAttribute('aria-invalid',vis&&!ok);if(vis&&!ok)bad.push(`${e.closest('label').textContent.trim()}: ${nf(RNG[k][0],3)} ile ${nf(RNG[k][1])} arası olmalı`)}
  p.grp=Math.round(p.grp);p.In=+st.In;p.par=+st.par;p.lim=+st.lim;
  const o=bad.length?{err:bad[0]}:calc(p);last=null;
- const fail=m=>{$('cable').textContent='Hesaplanamadı';$('why').textContent=m;$('why').className='bad';'vIb vPr vIz vFill vDu vUl vTh vTr vTh2 vR vR2'.split(' ').forEach(i=>$(i).textContent='');$('bars').innerHTML=$('rows').innerHTML='';$('tips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';$('mini').textContent=m;$('cab').innerHTML='';$('asm').textContent=$('warn').textContent=''};
+ const fail=m=>{$('cable').textContent='Hesaplanamadı';$('cable').classList.remove('uzun');$('why').textContent=m;$('why').className='bad';'vIb vPr vIz vFill vDu vUl vTh vTr vTh2 vR vR2'.split(' ').forEach(i=>$(i).textContent='');$('bars').innerHTML=$('rows').innerHTML='';$('tips').innerHTML='<li>Girişi düzeltince sonuç burada görünür.</li>';$('mini').textContent=m;$('cab').innerHTML='';$('asm').textContent=$('warn').textContent=''};
  if(o.err)return fail(o.err);
  let r=o.rows.find(x=>x.S===st.fix);if(!r)st.fix=null;const man=!!r;r??=o.rows.find(x=>x.S===o.S);
  const none=!r;r??=o.rows.at(-1);const S=r.S,ok=r.okI&&r.okU&&r.okK&&!(o.In&&o.In<o.Id-1e-9),cab=desc(st.sys,S,o.n,st.met);
- $('cable').innerHTML=`${cab} <small>mm²</small>`;draw(st.sys,S,st.met);
+ $('cable').innerHTML=`${cab} <small>mm²</small>`;$('cable').classList.toggle('uzun',$('cable').textContent.length>14);draw(st.sys,S,st.met);
  const cr=[['Akım',o.sI],['Gerilim düşümü',o.sU]];if(o.Ssc)cr.push(['Kısa devre',o.sK]);
  const mx=Math.max(...cr.map(c=>c[1]??1e9)),win=cr.find(c=>(c[1]??1e9)===mx),fl=[];
  if(o.In&&o.In<o.Id-1e-9)fl.push(`${o.In} A sigorta, ${nf(o.Id)} A yükü taşımaz`);if(!r.okI)fl.push(`taşıma akımı ${nf(r.iz)} A, gereken ${nf(o.need)} A`);if(!r.okU)fl.push(`düşüm %${nf(r.du,2)}, sınır %${nf(p.lim,2)}`);if(!r.okK)fl.push(`kısa devre için en az ${nf(o.Ssc)} mm² gerekir`);

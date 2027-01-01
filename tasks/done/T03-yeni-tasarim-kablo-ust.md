@@ -26,3 +26,16 @@ Amaç: Kesit sonucu ekranın tek baskın bilgisi olsun, kablo çizimi kenardan k
 
 ## Verify
 `node tests/engine.js yeni.html`
+
+
+## Result (2027-01-01 15:11, sonnet)
+Local build: 
+
+Kablo ekranının üstü yeniden düzenlendi, motor testi geçti. Görünümü tarayıcıda kontrol etmedim.
+- **Hero:** `#cab` artık sağa yaslı bir arka plan çizimi, üzerinde koyu degrade perde var. Yazı sırası "Gereken kablo", kesit sonucu, açıklama. Sonuç 14 karakteri geçince 24px oluyor.
+- **Değer paneli:** `#fig` hero'nun dışına, `<div class="w vk">` içine taşındı. 32px yukarı biniyor ve renkleri sayfa temasını izliyor (açık temada açık renk).
+- **Rezistans ekranı:** Yeni hero kuralları `body:not(.rez)` ile sınırlı. `#coil` boyutları aynı kaldı.
+STATUS: SUCCESS
+Files changed: web/yeni.html, web/tema.css
+Build/Test: `node tests/engine.js yeni.html`: TEST TAMAM
+Remaining: 360px ve 861px üstü görünüm tarayıcıda doğrulanmadı. Çizimin yatay konumu (`right:-30%`) ve perdenin okunurluğu gözle kontrol edilmeli.
